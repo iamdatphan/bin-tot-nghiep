@@ -98,8 +98,8 @@ export function GraduationHero() {
                     </div>
                 </div>
 
-                {/* Bottom row: graduate name (bottom-left) & university (bottom-right) */}
-                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+                {/* Bottom row: bottom-right on mobile (diagonal scan), bottom-left/right on desktop */}
+                <div className="flex flex-col items-end gap-3 pt-1 text-right sm:flex-row sm:items-end sm:justify-between sm:gap-8 sm:text-left">
                     <Effect fade slide={{ direction: "up", offset: 14 }} delay={420}>
                         <h1 className="hero-name m-0">
                             <GradientText

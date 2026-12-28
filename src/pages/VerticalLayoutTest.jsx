@@ -5,6 +5,45 @@ import { ScallopRing } from "../components/ScallopRing";
 import { graduationConfig } from "../config/graduation";
 import "./vertical-test.css";
 
+const VERTICAL_VARIANTS = [
+    {
+        id: "j",
+        label: "J",
+        title: "Cột dọc thẳng thoáng 2 / 0 / 2 / 6",
+        desc: "Xếp thẳng một cột chính giữa (2 → ảnh → 2 → 6) với khoảng thở đều và rõ ràng.",
+        tall: true,
+    },
+    {
+        id: "k",
+        label: "K",
+        title: "Cột dọc lồng ghép 2 / 0 / 2 / 6",
+        desc: "Trục dọc khổ lớn: số 2 trên chạm mép trên ảnh, số 2 dưới nép sau ảnh và nối xuống số 6.",
+        tall: true,
+    },
+];
+
+const HIERARCHY_VARIANTS = [
+    {
+        id: "g",
+        label: "G",
+        title: "20 / 26 Z-Pattern tinh chỉnh",
+        desc: "Hàng trên ghép chặt 2 + ảnh thành cụm 20, khoảng nghỉ rõ, hàng dưới cụm 26 gọn sát.",
+    },
+    {
+        id: "h",
+        label: "H",
+        title: "Bậc thang chéo 2 → 0 → 2 → 6",
+        desc: "Trục chéo một chiều từ trên-trái xuống dưới-phải, số 2 dưới nép sau ảnh và nối số 6.",
+    },
+    {
+        id: "i",
+        label: "I",
+        title: "Ngang tràn viền 2 [0] 2 6",
+        desc: "Giữ nguyên thứ tự đọc trái→phải của desktop, mở rộng tối đa sát hai mép điện thoại.",
+        bleed: true,
+    },
+];
+
 const VARIANTS = [
     {
         id: "a",
@@ -44,12 +83,12 @@ const VARIANTS = [
     },
 ];
 
-function ArtworkPreview({ variantId }) {
+function ArtworkPreview({ variantId, bleed = false, tall = false }) {
     return (
         <>
             <p className="vt-script">{graduationConfig.scriptHeading}</p>
 
-            <div className="vt-stage-wrap">
+            <div className={`vt-stage-wrap${bleed ? " vt-stage-bleed" : ""}${tall ? " vt-stage-tall" : ""}`}>
                 <div className={`vt-stage vt-variant-${variantId}`}>
                     <span className="vt-num vt-num-1" aria-hidden="true">
                         2
@@ -86,9 +125,45 @@ function ArtworkPreview({ variantId }) {
     );
 }
 
+function VariantGrid({ items, onSelect }) {
+    return (
+        <div className="vt-grid">
+            {items.map((variant) => (
+                <article key={variant.id} className="vt-card">
+                    <div className="vt-card-meta">
+                        <div className="flex items-start gap-2.5">
+                            <span className="vt-badge">{variant.label}</span>
+                            <div>
+                                <h3 className="vt-card-title">{variant.title}</h3>
+                                <p className="vt-card-desc">{variant.desc}</p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => onSelect(variant.id)}
+                            className="vt-expand-btn"
+                        >
+                            Xem toàn màn hình
+                        </button>
+                    </div>
+
+                    <div className="vt-phone">
+                        <ArtworkPreview
+                            variantId={variant.id}
+                            bleed={variant.bleed}
+                            tall={variant.tall}
+                        />
+                    </div>
+                </article>
+            ))}
+        </div>
+    );
+}
+
 export function VerticalLayoutTest() {
     const [fullscreenId, setFullscreenId] = useState(null);
-    const activeVariant = VARIANTS.find((v) => v.id === fullscreenId);
+    const allVariants = [...VERTICAL_VARIANTS, ...HIERARCHY_VARIANTS, ...VARIANTS];
+    const activeVariant = allVariants.find((v) => v.id === fullscreenId);
 
     if (activeVariant) {
         return (
@@ -107,7 +182,11 @@ export function VerticalLayoutTest() {
                 </div>
 
                 <div className="vt-fullscreen-inner">
-                    <ArtworkPreview variantId={activeVariant.id} />
+                    <ArtworkPreview
+                        variantId={activeVariant.id}
+                        bleed={activeVariant.bleed}
+                        tall={activeVariant.tall}
+                    />
                 </div>
             </div>
         );
@@ -122,37 +201,31 @@ export function VerticalLayoutTest() {
                     </a>
                     <h1 className="vt-title">Thử nghiệm bố cục dọc 2026 (Mobile)</h1>
                     <p className="vt-subtitle">
-                        Chọn phương án bạn thích nhất (A–F) để áp dụng cho màn hình điện thoại trên trang chính.
+                        Thêm 2 phương án cột dọc thẳng (J–K) ở trên cùng, bên dưới là G–I và các phương án cũ (A–F).
                     </p>
                 </div>
             </header>
 
-            <div className="vt-grid">
-                {VARIANTS.map((variant) => (
-                    <article key={variant.id} className="vt-card">
-                        <div className="vt-card-meta">
-                            <div className="flex items-start gap-2.5">
-                                <span className="vt-badge">{variant.label}</span>
-                                <div>
-                                    <h2 className="vt-card-title">{variant.title}</h2>
-                                    <p className="vt-card-desc">{variant.desc}</p>
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setFullscreenId(variant.id)}
-                                className="vt-expand-btn"
-                            >
-                                Xem toàn màn hình
-                            </button>
-                        </div>
+            <section aria-labelledby="vt-vertical-heading" className="vt-section">
+                <h2 id="vt-vertical-heading" className="vt-section-heading">
+                    Trục dọc thẳng 2 / 0 / 2 / 6 (J–K)
+                </h2>
+                <VariantGrid items={VERTICAL_VARIANTS} onSelect={setFullscreenId} />
+            </section>
 
-                        <div className="vt-phone">
-                            <ArtworkPreview variantId={variant.id} />
-                        </div>
-                    </article>
-                ))}
-            </div>
+            <section aria-labelledby="vt-hierarchy-heading" className="vt-section vt-section-spaced">
+                <h2 id="vt-hierarchy-heading" className="vt-section-heading">
+                    Tối ưu thứ tự đọc 2 → 0 → 2 → 6 (G–I)
+                </h2>
+                <VariantGrid items={HIERARCHY_VARIANTS} onSelect={setFullscreenId} />
+            </section>
+
+            <section aria-labelledby="vt-previous-heading" className="vt-section vt-section-spaced">
+                <h2 id="vt-previous-heading" className="vt-section-heading">
+                    Các phương án trước (A–F)
+                </h2>
+                <VariantGrid items={VARIANTS} onSelect={setFullscreenId} />
+            </section>
         </div>
     );
 }
