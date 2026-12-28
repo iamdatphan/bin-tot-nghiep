@@ -1,0 +1,507 @@
+/* Scoped styles for /test vertical 2026 artwork comparison page */
+
+.vt-page {
+    min-height: 100svh;
+    padding: 2rem 1.25rem 4rem;
+}
+
+.vt-header {
+    max-width: 78rem;
+    margin: 0 auto 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 1.25rem;
+}
+
+.vt-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.vt-back-link:hover,
+.vt-back-link:focus-visible {
+    color: var(--ink-primary);
+}
+
+.vt-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.35rem);
+    line-height: 1.25;
+    margin: 0.45rem 0 0;
+    color: var(--ink-primary);
+}
+
+.vt-subtitle {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    max-width: 58ch;
+}
+
+.vt-grid {
+    max-width: 78rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+    justify-items: center;
+}
+
+@media (min-width: 768px) {
+    .vt-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1180px) {
+    .vt-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.vt-card {
+    width: 100%;
+    max-width: 23rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.vt-card-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.vt-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 9999px;
+    border: 1px solid var(--accent-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.vt-card-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.35;
+}
+
+.vt-card-desc {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+}
+
+.vt-expand-btn {
+    border: 1px solid var(--border-hairline);
+    background: transparent;
+    color: var(--ink-primary);
+    border-radius: 9999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.vt-expand-btn:hover,
+.vt-expand-btn:focus-visible {
+    background-color: var(--bg-paper-soft);
+    border-color: var(--accent-gold);
+}
+
+/* Realistic phone-frame preview */
+.vt-phone {
+    width: 100%;
+    aspect-ratio: 390 / 740;
+    border-radius: 1.75rem;
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-paper);
+    background-image: radial-gradient(
+        ellipse 80% 60% at 50% 0%,
+        rgba(255, 253, 249, 0.85) 0%,
+        rgba(243, 238, 228, 0.45) 100%
+    );
+    box-shadow: 0 18px 40px -28px rgba(46, 43, 39, 0.25);
+    padding: 1.45rem 1.35rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.vt-fullscreen-shell {
+    min-height: 100svh;
+    background-color: var(--bg-paper);
+    background-image: radial-gradient(
+        ellipse 80% 60% at 50% 0%,
+        rgba(255, 253, 249, 0.85) 0%,
+        rgba(243, 238, 228, 0.45) 100%
+    );
+    padding: 4.5rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vt-fullscreen-bar {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+.vt-fullscreen-bar > * {
+    pointer-events: auto;
+}
+
+.vt-fullscreen-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--border-hairline);
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    color: var(--ink-primary);
+    border-radius: 9999px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -12px rgba(46, 43, 39, 0.25);
+}
+
+.vt-fullscreen-inner {
+    width: min(100%, 24rem);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    container-type: inline-size;
+}
+
+.vt-script {
+    display: inline-block;
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(2rem, 11.5cqw, 2.75rem);
+    line-height: 1.45;
+    color: var(--ink-primary);
+    padding-top: 0.28em;
+    padding-bottom: 0.08em;
+    padding-right: 0.2em;
+    transform: rotate(-11deg);
+    transform-origin: left center;
+    margin: 0 0 0.2rem 0.2rem;
+}
+
+.vt-stage-wrap {
+    width: 100%;
+    margin-block: auto;
+    container-type: inline-size;
+}
+
+.vt-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 340 / 420;
+    user-select: none;
+}
+
+.vt-num {
+    position: absolute;
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: #36332e;
+    line-height: 0.85;
+    pointer-events: none;
+    font-variant-numeric: lining-nums;
+}
+
+.vt-scallop {
+    position: absolute;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+}
+
+.vt-portrait {
+    position: absolute;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--bg-paper-soft);
+    box-shadow:
+        0 16px 34px -20px rgba(46, 43, 39, 0.3),
+        inset 0 0 0 1px rgba(46, 43, 39, 0.06);
+}
+
+.vt-bottom {
+    padding-top: 0.5rem;
+}
+
+.vt-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-synthesis-weight: auto;
+    -webkit-text-stroke: 0.3px rgba(46, 43, 39, 0.28);
+    paint-order: stroke fill;
+    text-transform: uppercase;
+    font-size: clamp(1rem, 5.4cqw, 1.3rem);
+    line-height: 1.25;
+    letter-spacing: 0.09em;
+    color: var(--ink-primary);
+    margin: 0;
+}
+
+.vt-uni {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(0.76rem, 4.1cqw, 0.96rem);
+    line-height: 1.38;
+    letter-spacing: 0.08em;
+    color: var(--ink-primary);
+    margin: 0.45rem 0 0;
+}
+
+/* ===========================================================
+   Variant A — Lưới 2×2 cân đối (Balanced 2×2 Grid)
+   Portrait cx=64%, cy=27%, pW=54% (pH=43.7%), sW=61.8% (sH=50%)
+   =========================================================== */
+.vt-variant-a .vt-portrait {
+    left: 37%;
+    top: 5.15%;
+    width: 54%;
+    z-index: 2;
+}
+.vt-variant-a .vt-scallop {
+    left: 33.1%;
+    top: 2%;
+    width: 61.8%;
+    z-index: 1;
+}
+.vt-variant-a .vt-num-1 {
+    left: 11%;
+    top: 9%;
+    font-size: 56cqw;
+    z-index: 3;
+}
+.vt-variant-a .vt-num-2 {
+    left: 11%;
+    top: 53%;
+    font-size: 56cqw;
+    z-index: 1;
+}
+.vt-variant-a .vt-num-6 {
+    left: 50%;
+    top: 53%;
+    font-size: 56cqw;
+    z-index: 3;
+}
+
+/* ===========================================================
+   Variant B — Chân dung chính giữa & đường chéo
+   Portrait cx=50%, cy=44%, pW=62% (pH=50.2%), sW=70.9% (sH=57.4%)
+   =========================================================== */
+.vt-variant-b .vt-portrait {
+    left: 19%;
+    top: 18.9%;
+    width: 62%;
+    z-index: 2;
+}
+.vt-variant-b .vt-scallop {
+    left: 14.55%;
+    top: 15.3%;
+    width: 70.9%;
+    z-index: 1;
+}
+.vt-variant-b .vt-num-1 {
+    left: 4%;
+    top: 1%;
+    font-size: 52cqw;
+    z-index: 3;
+}
+.vt-variant-b .vt-num-2 {
+    left: 36%;
+    top: 56%;
+    font-size: 46cqw;
+    z-index: 3;
+}
+.vt-variant-b .vt-num-6 {
+    left: 55%;
+    top: 61%;
+    font-size: 46cqw;
+    z-index: 3;
+}
+
+/* ===========================================================
+   Variant C — Trục dọc chữ S (Vertical S-Cascade)
+   Portrait cx=54%, cy=40%, pW=58% (pH=47%), sW=66.4% (sH=53.7%)
+   =========================================================== */
+.vt-variant-c .vt-portrait {
+    left: 25%;
+    top: 16.5%;
+    width: 58%;
+    z-index: 2;
+}
+.vt-variant-c .vt-scallop {
+    left: 20.8%;
+    top: 13.15%;
+    width: 66.4%;
+    z-index: 1;
+}
+.vt-variant-c .vt-num-1 {
+    left: 10%;
+    top: 0%;
+    font-size: 48cqw;
+    z-index: 3;
+}
+.vt-variant-c .vt-num-2 {
+    left: 20%;
+    top: 53%;
+    font-size: 46cqw;
+    z-index: 3;
+}
+.vt-variant-c .vt-num-6 {
+    left: 41%;
+    top: 62%;
+    font-size: 46cqw;
+    z-index: 3;
+}
+
+/* ===========================================================
+   Variant D — Chân dung lớn & 26 thẳng hàng
+   Portrait cx=50%, cy=36%, pW=62% (pH=50.2%), sW=70.9% (sH=57.4%)
+   =========================================================== */
+.vt-variant-d .vt-portrait {
+    left: 19%;
+    top: 10.9%;
+    width: 62%;
+    z-index: 2;
+}
+.vt-variant-d .vt-scallop {
+    left: 14.55%;
+    top: 7.3%;
+    width: 70.9%;
+    z-index: 1;
+}
+.vt-variant-d .vt-num-1 {
+    left: 5%;
+    top: 3%;
+    font-size: 48cqw;
+    z-index: 3;
+}
+.vt-variant-d .vt-num-2 {
+    left: 20%;
+    top: 62%;
+    font-size: 50cqw;
+    z-index: 3;
+}
+.vt-variant-d .vt-num-6 {
+    left: 51%;
+    top: 62%;
+    font-size: 50cqw;
+    z-index: 3;
+}
+
+/* ===========================================================
+   Variant E — Hai hàng 20 / 26 cổ điển
+   Portrait cx=64%, cy=26%, pW=54% (pH=43.7%), sW=61.8% (sH=50%)
+   =========================================================== */
+.vt-variant-e .vt-portrait {
+    left: 37%;
+    top: 4.15%;
+    width: 54%;
+    z-index: 2;
+}
+.vt-variant-e .vt-scallop {
+    left: 33.1%;
+    top: 1%;
+    width: 61.8%;
+    z-index: 1;
+}
+.vt-variant-e .vt-num-1 {
+    left: 10%;
+    top: 8%;
+    font-size: 56cqw;
+    z-index: 3;
+}
+.vt-variant-e .vt-num-2 {
+    left: 19%;
+    top: 53%;
+    font-size: 56cqw;
+    z-index: 3;
+}
+.vt-variant-e .vt-num-6 {
+    left: 50%;
+    top: 53%;
+    font-size: 56cqw;
+    z-index: 3;
+}
+
+/* ===========================================================
+   Variant F — Bìa tạp chí 4 góc (Editorial Corner Framing)
+   Portrait cx=50%, cy=48%, pW=62% (pH=50.2%), sW=70.9% (sH=57.4%)
+   =========================================================== */
+.vt-variant-f .vt-portrait {
+    left: 19%;
+    top: 22.9%;
+    width: 62%;
+    z-index: 3;
+}
+.vt-variant-f .vt-scallop {
+    left: 14.55%;
+    top: 19.3%;
+    width: 70.9%;
+    z-index: 2;
+}
+.vt-variant-f .vt-num-1 {
+    left: 2%;
+    top: 1%;
+    font-size: 56cqw;
+    z-index: 1;
+}
+.vt-variant-f .vt-num-2 {
+    left: 2%;
+    top: 58%;
+    font-size: 56cqw;
+    z-index: 1;
+}
+.vt-variant-f .vt-num-6 {
+    left: 65%;
+    top: 58%;
+    font-size: 56cqw;
+    z-index: 1;
+}

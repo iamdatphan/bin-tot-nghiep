@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "DFVN Catchy Mager";
+    src: url("./assets/fonts/catchy-mager.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --bg-paper: #faf7f2;
+    --bg-paper-soft: #f3eee4;
+    --ink-primary: #2e2b27;
+    --ink-muted: #5c564d;
+    --accent-gold: #c7b89e;
+    --border-hairline: #ddd3c2;
+
+    --font-script: "WindSong", cursive;
+    --font-display: "DFVN Catchy Mager", Georgia, serif;
+    --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: var(--ink-primary);
+        background-color: var(--bg-paper);
+        background-image: radial-gradient(
+            ellipse 80% 60% at 50% 0%,
+            rgba(255, 253, 249, 0.85) 0%,
+            rgba(243, 238, 228, 0.45) 100%
+        );
+        line-height: 1.6;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+}
+
+.paper-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 240px 240px;
+}
+
+.font-script {
+    font-family: var(--font-script);
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.hero-script-heading {
+    display: inline-block;
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 1.2rem + 2.8vw, 4rem);
+    line-height: 1.45;
+    color: var(--ink-primary);
+    padding-top: 0.42em;
+    padding-bottom: 0.1em;
+    padding-right: 0.25em;
+    transform: rotate(-11deg);
+    transform-origin: left center;
+}
+
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 60;
+    transform-origin: left center;
+    pointer-events: none;
+    background: linear-gradient(90deg, #c7b89e 0%, #8e7a5b 60%, #2e2b27 100%);
+}
+
+/* Monumental editorial 2 [portrait] 2 6 stage */
+.hero-stage-wrap {
+    width: min(100%, 64rem, max(16rem, calc((100svh - 15rem) * 1.92)));
+    margin-inline: auto;
+    container-type: inline-size;
+}
+
+.hero-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1000 / 520;
+    user-select: none;
+}
+
+.hero-numeral {
+    position: absolute;
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: #36332e;
+    line-height: 0.85;
+    pointer-events: none;
+    font-variant-numeric: lining-nums;
+}
+
+/* Left "2" overlapping the left side of the portrait circle */
+.hero-numeral-left {
+    left: 13%;
+    top: 21%;
+    font-size: 39cqw;
+    z-index: 3;
+}
+
+/* Raised middle-right "2" sitting behind the circle edge & sticking into the "6" */
+.hero-numeral-mid {
+    left: 53.5%;
+    top: 2%;
+    font-size: 38cqw;
+    z-index: 1;
+}
+
+/* Lower-right "6" nestled tightly against the base bar of the middle "2" */
+.hero-numeral-right {
+    left: 67.5%;
+    top: 28%;
+    font-size: 37cqw;
+    z-index: 3;
+}
+
+/* Delicate wavy scalloped SVG frame around the portrait */
+.hero-scallop {
+    position: absolute;
+    left: 22.2%;
+    top: 9.5%;
+    width: 41.2%;
+    aspect-ratio: 1 / 1;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes scallop-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.scallop-spin {
+    transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scallop-spin {
+        animation: scallop-spin 48s linear infinite;
+        will-change: transform;
+    }
+}
+
+/* Circular portrait frame */
+.hero-portrait-frame {
+    position: absolute;
+    left: 24.8%;
+    top: 14.2%;
+    width: 36%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 2;
+    background-color: var(--bg-paper-soft);
+    box-shadow:
+        0 18px 42px -24px rgba(46, 43, 39, 0.32),
+        inset 0 0 0 1px rgba(46, 43, 39, 0.06);
+}
+
+.hero-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.05) translate(-13.5%, -6%);
+    transform-origin: center center;
+    display: block;
+}
+
+/* Vertical 20 / 26 poster layout on mobile */
+@media (max-width: 639px) {
+    .hero-stage-wrap {
+        width: min(100%, 24rem, max(14rem, calc((100svh - 17.5rem) * 0.79)));
+    }
+
+    .hero-stage {
+        aspect-ratio: 340 / 430;
+    }
+
+    /* Top row: large "2" overlapping left side of large circular portrait */
+    .hero-numeral-left {
+        left: 11%;
+        top: 6%;
+        font-size: 56cqw;
+        z-index: 3;
+    }
+
+    .hero-scallop {
+        left: 29.8%;
+        top: 0.7%;
+        width: 66.4%;
+        z-index: 1;
+    }
+
+    .hero-portrait-frame {
+        left: 34%;
+        top: 4%;
+        width: 58%;
+        z-index: 2;
+    }
+
+    /* Bottom row: "2" tucked behind bottom of portrait, kissing "6" seamlessly */
+    .hero-numeral-mid {
+        left: 25%;
+        top: 41%;
+        font-size: 56cqw;
+        z-index: 1;
+    }
+
+    .hero-numeral-right {
+        left: 45.5%;
+        top: 56.5%;
+        font-size: 55cqw;
+        z-index: 3;
+    }
+}
+
+/* Bottom row typography */
+.hero-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-synthesis-weight: auto;
+    -webkit-text-stroke: 0.35px rgba(46, 43, 39, 0.28);
+    paint-order: stroke fill;
+    text-transform: uppercase;
+    font-size: clamp(1.1rem, 0.72rem + 1.3vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    color: var(--ink-primary);
+    padding-block: 0.12em;
+    text-wrap: balance;
+}
+
+@media (min-width: 420px) {
+    .hero-name {
+        white-space: nowrap;
+    }
+}
+
+.hero-university {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(0.92rem, 0.7rem + 0.75vw, 1.32rem);
+    line-height: 1.35;
+    letter-spacing: 0.09em;
+    color: var(--ink-primary);
+}
+
+.scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    transition: color 180ms ease;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+    color: var(--ink-primary);
+}
+
+.scroll-cue-arrow {
+    transition: transform 220ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scroll-cue:hover .scroll-cue-arrow {
+        transform: translateY(3px);
+    }
+}
+
+.detail-card {
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 1.5rem;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-hairline);
+    background-color: transparent;
+    color: var(--ink-primary);
+    padding: 0.55rem 1.05rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.action-button:hover,
+.action-button:focus-visible,
+.action-button[aria-expanded="true"] {
+    background-color: var(--bg-paper-soft);
+    border-color: var(--accent-gold);
+}
+
+.action-sub-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--border-hairline);
+    background-color: rgba(255, 253, 249, 0.55);
+    color: var(--ink-primary);
+    padding: 0.45rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.action-sub-button:hover,
+.action-sub-button:focus-visible {
+    background-color: var(--bg-paper-soft);
+    border-color: var(--accent-gold);
+}
+
+.action-button:focus-visible,
+.action-sub-button:focus-visible,
+.scroll-cue:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 3px;
+}
+
+.footer-script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.8rem);
+    line-height: 1.45;
+    color: var(--ink-primary);
+}
+
+.footer-script-sub {
+    font-family: var(--font-script);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 1.55rem + 1.9vw, 3.1rem);
+    line-height: 1.45;
+    color: var(--ink-primary);
+}
