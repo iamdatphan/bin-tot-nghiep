@@ -29,9 +29,20 @@ create policy "Allow anon mark guest viewed"
     using (true)
     with check (has_viewed = true);
 
--- Example seed rows:
--- insert into public.guests (name, code) values
---     ('Ngọc Hân', 'ndhn'),
---     ('Minh Anh', 'minh-anh'),
---     ('Cô Chú và Gia đình', 'gia-dinh-co-chu'),
---     ('Thầy Hoàng Nam', 'thay-hoang-nam');
+-- Allow authenticated admin user full access to manage guests.
+-- Disable public sign-ups in Supabase Dashboard:
+--   Authentication -> Sign In / Providers -> Allow new users to sign up = OFF
+-- so only accounts you manually create in Dashboard -> Authentication -> Users can sign in.
+-- Optionally restrict further to your exact admin email:
+--   using ((auth.jwt() ->> 'email') = 'your-admin@email.com')
+--   with check ((auth.jwt() ->> 'email') = 'your-admin@email.com');
+grant select, insert, update, delete on public.guests to authenticated;
+grant usage, select on sequence public.guests_id_seq to authenticated;
+
+drop policy if exists "Allow authenticated admin full access" on public.guests;
+create policy "Allow authenticated admin full access"
+    on public.guests
+    for all
+    to authenticated
+    using (true)
+    with check (true);

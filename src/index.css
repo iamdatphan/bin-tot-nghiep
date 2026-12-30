@@ -27,6 +27,18 @@
         scroll-behavior: smooth;
     }
 
+    html,
+    body {
+        scrollbar-width: none;
+    }
+
+    @supports not (scrollbar-width: none) {
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         html {
             scroll-behavior: auto;
@@ -74,7 +86,7 @@
 
 /* Monumental editorial 2 [portrait] 2 7 stage */
 .hero-stage-wrap {
-    width: min(100%, 64rem, max(16rem, calc((100svh - 15rem) * 1.92)));
+    width: min(100%, 64rem, max(16rem, calc((100svh - 18.5rem) * 1.92)));
     margin-inline: auto;
     container-type: inline-size;
 }
@@ -179,7 +191,7 @@
 /* Diagonal cascade 2 -> 0 -> 2 -> 7 mobile hero layout */
 @media (max-width: 639px) {
     .hero-stage-wrap {
-        width: min(100%, 24rem, max(14rem, calc((100svh - 17.5rem) * 0.78)));
+        width: min(100%, 24rem, max(14rem, calc((100svh - 21rem) * 0.78)));
     }
 
     .hero-stage {
@@ -226,7 +238,7 @@
     font-family: var(--font-display);
     font-weight: 700;
     font-synthesis-weight: auto;
-    -webkit-text-stroke: 0.35px rgba(46, 43, 39, 0.28);
+    -webkit-text-stroke: 0.45px currentColor;
     paint-order: stroke fill;
     text-transform: uppercase;
     font-size: clamp(1.1rem, 0.72rem + 1.3vw, 2rem);
@@ -292,4 +304,368 @@
     .guest-name-skeleton[aria-busy="true"] :is(h1, .guest-name-text) {
         forced-color-adjust: none;
     }
+}
+
+/* Responsive stacked layout for /admin guest management table */
+@layer components {
+    .stationery-input {
+        width: 100%;
+        min-height: 2.65rem;
+        padding: 0.55rem 0.15rem;
+        border: 0;
+        border-bottom: 1px solid var(--color-hairline);
+        border-radius: 0;
+        background-color: transparent;
+        color: var(--color-ink);
+        font-size: 0.92rem;
+        line-height: 1.45;
+        transition: border-color 180ms ease-out;
+    }
+
+    .stationery-input::placeholder {
+        color: color-mix(in oklab, var(--color-ink-muted) 62%, transparent);
+    }
+
+    .stationery-input:hover {
+        border-bottom-color: var(--color-gold);
+    }
+
+    .stationery-input:focus {
+        outline: none;
+        border-bottom-color: var(--color-gold-ink);
+    }
+
+    .stationery-input:focus-visible {
+        outline: none;
+        border-bottom-color: var(--color-ink);
+        box-shadow: 0 1px 0 0 var(--color-ink);
+    }
+
+    .stationery-input:-webkit-autofill,
+    .stationery-input:-webkit-autofill:hover,
+    .stationery-input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0 1000px #fffdf9 inset;
+        -webkit-text-fill-color: var(--color-ink);
+        caret-color: var(--color-ink);
+        border-bottom-color: var(--color-gold);
+    }
+
+    .ledger-numeral {
+        font-weight: 400;
+        -webkit-text-stroke: 0.5px rgba(46, 43, 39, 0.38);
+        paint-order: stroke fill;
+    }
+}
+
+.admin-table-wrapper {
+    container-type: inline-size;
+    overflow-x: auto;
+    max-inline-size: 100%;
+}
+
+@container (width >= 640px) {
+    .admin-guests-table {
+        table-layout: fixed;
+        min-width: 46rem;
+    }
+
+    .admin-guests-table .admin-guest-separator {
+        display: none;
+    }
+}
+
+@container (width < 640px) {
+    .admin-guests-table,
+    .admin-guests-table thead,
+    .admin-guests-table tbody,
+    .admin-guests-table tr,
+    .admin-guests-table th,
+    .admin-guests-table td {
+        display: block;
+    }
+
+    .admin-guests-table thead {
+        display: none;
+    }
+
+    .admin-guests-table tbody > tr {
+        border-block-width: 0;
+    }
+
+    .admin-guests-table tbody tr {
+        padding: 0.9rem 1rem;
+    }
+
+    .admin-guests-table tbody tr.admin-guest-separator {
+        padding: 0 1rem;
+        pointer-events: none;
+    }
+
+    .admin-guests-table tbody tr.admin-guest-separator td {
+        padding: 0;
+    }
+
+    .admin-guests-table tbody th,
+    .admin-guests-table tbody td {
+        padding: 0.3rem 0;
+        text-align: left;
+    }
+
+    .admin-guests-table tbody th {
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .admin-guests-table tbody td[data-label] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        min-height: 2.6rem;
+    }
+
+    .admin-guests-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--color-gold-ink);
+        font-weight: 500;
+        flex-shrink: 0;
+    }
+
+    .admin-guests-table tbody td[data-label="Thao tác"] {
+        margin-top: 0.35rem;
+        padding-top: 0.35rem;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .admin-guests-table tbody td[data-label="Thao tác"]::before {
+        display: none;
+    }
+
+    .admin-guests-table .admin-row-actions {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Stationery decoration suite tokens & motion (/deco and reusable ornaments) */
+[data-deco-surface="paper"] {
+    --deco-bg: #faf7f2;
+    --deco-surface: #fffdf9;
+    --deco-ink: #2e2b27;
+    --deco-muted: #5c564d;
+    --deco-gold: #c7b89e;
+    --deco-gold-strong: #8e7855;
+    --deco-gold-text: #7a6648;
+    --deco-hairline: #ddd3c2;
+}
+
+[data-deco-surface="soft"] {
+    --deco-bg: #f3eee4;
+    --deco-surface: #faf7f2;
+    --deco-ink: #2e2b27;
+    --deco-muted: #5c564d;
+    --deco-gold: #bfa989;
+    --deco-gold-strong: #836e4d;
+    --deco-gold-text: #705d41;
+    --deco-hairline: #d4c8b4;
+}
+
+[data-deco-surface="ink"] {
+    --deco-bg: #2e2b27;
+    --deco-surface: #36322d;
+    --deco-ink: #faf7f2;
+    --deco-muted: #d6ccbc;
+    --deco-gold: #d4c2a1;
+    --deco-gold-strong: #e3d3b4;
+    --deco-gold-text: #dfd0b5;
+    --deco-hairline: #4d463e;
+}
+
+.deco-surface-stage {
+    background-color: var(--deco-bg, #faf7f2);
+    color: var(--deco-ink, #2e2b27);
+    border-color: var(--deco-hairline, #ddd3c2);
+    transition:
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes deco-orbit-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes deco-orbit-reverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes deco-twinkle {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 0.95;
+    }
+}
+
+@keyframes deco-sway {
+    from {
+        transform: rotate(-1.2deg);
+    }
+    to {
+        transform: rotate(1.2deg);
+    }
+}
+
+.deco-orbit-slow,
+.deco-orbit-reverse {
+    transform-origin: center;
+    transform-box: fill-box;
+}
+
+.deco-sway {
+    transform-origin: 50% 95%;
+    transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .deco-orbit-slow {
+        animation: deco-orbit-slow 72s linear infinite;
+    }
+
+    .deco-orbit-reverse {
+        animation: deco-orbit-reverse 96s linear infinite;
+    }
+
+    .deco-twinkle {
+        animation: deco-twinkle 4.8s ease-in-out infinite;
+    }
+
+    .deco-sway {
+        animation: deco-sway 7s ease-in-out infinite alternate;
+    }
+}
+
+[data-deco-paused="true"] :is(.deco-orbit-slow, .deco-orbit-reverse, .deco-twinkle, .deco-sway, .scallop-spin) {
+    animation-play-state: paused;
+}
+
+.deco-wax-seal {
+    transition:
+        transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .deco-wax-seal:hover {
+        transform: scale(1.03) rotate(-2deg);
+        filter: drop-shadow(0 10px 18px rgba(46, 43, 39, 0.16));
+    }
+}
+
+/* Connected segmented radio controls for /deco */
+.deco-segmented {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-hairline);
+    border-radius: 9999px;
+    padding: 3px;
+    background-color: #fffdf9;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.deco-segmented-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deco-segmented-option:hover {
+    color: var(--color-ink);
+}
+
+.deco-segmented-option:has(input:checked) {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.deco-segmented-option:has(input:focus-visible) {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+}
+
+.deco-segmented-option input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Native accessible motion switch */
+.deco-switch-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 2.5rem;
+    height: 1.45rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-paper-soft);
+    transition:
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deco-switch-thumb {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background-color: var(--color-ink-muted);
+    transform: translateX(0.18rem);
+    transition:
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deco-switch:has(input:checked) .deco-switch-track {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+}
+
+.deco-switch:has(input:checked) .deco-switch-thumb {
+    background-color: var(--color-paper);
+    transform: translateX(1.22rem);
+}
+
+.deco-switch:has(input:focus-visible) .deco-switch-track {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
 }

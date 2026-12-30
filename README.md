@@ -73,6 +73,13 @@ Visiting `/?k=<code>` (for example `/?k=ndhn`) looks up the guest alias in the S
 - Guests fetched from Supabase are cached in a single browser `localStorage` key (`bin-tot-nghiep:guest`, 30-day TTL). Once `?k=<code>` resolves, the parameter is stripped from the URL via `history.replace` while continuing to show the guest's name on future visits to `/`.
 - `/test` previews the invitation card using the fallback name `"Anh chị em bạn dì"` when no `?k=<code>` query parameter is supplied (configurable via `fallbackGuestName` in [`src/config/graduation.js`](src/config/graduation.js)).
 
+### Admin Page (`/dang-nhap`, `/admin` & `/a`)
+
+1. Run the updated [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor to enable full `authenticated` CRUD access on `public.guests`.
+2. In Supabase Dashboard, disable public sign-ups (`Authentication → Sign In / Providers → Allow new users to sign up = OFF`).
+3. Create your admin account manually in `Authentication → Users → Add user` (email + password).
+4. Visit `/dang-nhap` to sign in (visiting `/admin` or `/a` redirects to `/dang-nhap` when signed out), then add/edit/delete guests, check view status (`has_viewed` / `viewed_at`), and copy personalized `/?k=<code>` links.
+
 ## Customization
 
 - **Text, date, venue, map link & calendar event:** edit [`src/config/graduation.js`](src/config/graduation.js).
