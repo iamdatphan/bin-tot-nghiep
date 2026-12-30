@@ -41,10 +41,7 @@ export function AlertDialogHeader({ className = "", ...props }) {
 export function AlertDialogFooter({ className = "", ...props }) {
     return (
         <div
-            className={[
-                "mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-end",
-                className,
-            ]
+            className={["mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-end", className]
                 .filter(Boolean)
                 .join(" ")}
             {...props}

@@ -3,12 +3,12 @@ import { ScrollProgress, ScrollProgressProvider } from "@animate-ui/react/primit
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 import { CeremonyDetails } from "../components/CeremonyDetails";
-import { GraduationHero } from "../components/GraduationHero";
+import { Hero } from "../components/Hero";
 import { useGuestByCode } from "../hooks/useGuestByCode";
 import { normalizeGuestCode } from "../services/guests";
 import { getSavedGuest, saveGuest } from "../utils/guestStorage";
 
-export function HomePage() {
+export function Home() {
     const location = useLocation();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
@@ -75,7 +75,7 @@ export function HomePage() {
         <ScrollProgressProvider global>
             <ScrollProgress mode="scaleX" className="scroll-progress-bar" aria-hidden="true" />
             <main>
-                <GraduationHero />
+                <Hero />
                 <CeremonyDetails guest={displayedGuest} isLoading={isGuestLoading} />
             </main>
         </ScrollProgressProvider>

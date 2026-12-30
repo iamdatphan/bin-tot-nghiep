@@ -3,7 +3,7 @@ import { Effect } from "@animate-ui/react/primitives/effects/effect";
 import { Link, useSearchParams } from "react-router";
 
 import { Button } from "../components/Button";
-import { graduationConfig } from "../config/graduation";
+import { graduationConfig } from "../lib/config";
 import { useGuestByCode } from "../hooks/useGuestByCode";
 import { downloadIcsFile } from "../utils/calendar";
 
@@ -121,7 +121,7 @@ export function InvitationLetterPage({ guest: guestProp = null, isLoading: isLoa
                         className="relative flex w-full flex-col items-center rounded border border-hairline bg-[#fffdf9]/78 px-4 pt-[1.55rem] pb-5 text-center shadow-[0_22px_54px_-32px_rgba(46,43,39,0.22)] before:pointer-events-none before:absolute before:inset-[9px] before:rounded-[2px] before:border before:border-gold/42 sm:px-11 sm:pt-[clamp(1.75rem,4vh,2.75rem)] sm:pb-[clamp(1.5rem,3.2vh,2.25rem)]"
                     >
                         <p className="m-0 mb-[0.55rem] text-base font-normal tracking-[0.01em] text-ink-muted sm:mb-[clamp(0.65rem,1.6vh,0.9rem)]">
-                            {graduationConfig.invitationTitle}
+                            Trân trọng kính mời
                         </p>
 
                         <div
@@ -212,14 +212,14 @@ export function InvitationLetterPage({ guest: guestProp = null, isLoading: isLoa
                             >
                                 <span>
                                     {icsStatus === "downloaded"
-                                        ? graduationConfig.calendarEvent.downloadedLabel
+                                        ? "Đã tải file lịch (.ics)"
                                         : "Thêm vào lịch (.ics)"}
                                 </span>
                             </button>
                         </div>
 
                         <span className="sr-only" aria-live="polite">
-                            {icsStatus === "downloaded" ? graduationConfig.calendarEvent.downloadedLabel : ""}
+                            {icsStatus === "downloaded" ? "Đã tải file lịch (.ics)" : ""}
                         </span>
                     </article>
                 </Effect>

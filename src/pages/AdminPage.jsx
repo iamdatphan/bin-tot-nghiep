@@ -33,6 +33,7 @@ import { Pill } from "../components/Pill";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../components/Tooltip";
 import { TransitionLink } from "../components/TransitionLink";
 import { useAdminSession } from "../hooks/useAdminSession";
+import { usePageMetadata } from "../hooks/usePageMetadata";
 import { isSupabaseConfigured } from "../lib/supabase";
 import {
     buildGuestInviteUrl,
@@ -170,11 +171,15 @@ export function AdminPage() {
         }, 3000);
     }, []);
 
+    usePageMetadata({
+        title: "Quản lý khách mời · Trọng Nguyên Tốt Nghiệp",
+        description: "Trang quản trị danh sách khách mời và liên kết thiệp mời Lễ Tốt Nghiệp Phạm Trọng Nguyên — 2027.",
+        robots: "noindex, nofollow, noarchive",
+        url: "https://bintotnghiep.vercel.app/admin",
+    });
+
     useEffect(() => {
-        const previousTitle = document.title;
-        document.title = "Quản lý khách mời · Trọng Nguyên Tốt Nghiệp";
         return () => {
-            document.title = previousTitle;
             if (statusTimerRef.current !== null) {
                 window.clearTimeout(statusTimerRef.current);
             }
@@ -379,7 +384,7 @@ export function AdminPage() {
     const previewDisplayUrl = previewUrl.replace(/^https?:\/\//, "");
 
     return (
-        <div className="relative min-h-[100svh] overflow-x-clip bg-paper px-5 py-8 text-ink sm:px-8 sm:py-12 lg:px-12">
+        <div className="relative min-h-[100svh] overflow-x-clip bg-paper px-5 py-8 text-ink [overflow-anchor:none] sm:px-8 sm:py-12 lg:px-12">
             {/* Subtle page-level stationery ornaments framing the admin folio */}
             <CornerFrame
                 inset="inset-2.5 sm:inset-4 lg:inset-6"
@@ -717,270 +722,275 @@ export function AdminPage() {
                             aria-labelledby="guests-table-caption"
                             className="admin-table-wrapper"
                         >
-                        <table className="admin-guests-table w-full border-collapse text-left text-sm">
-                            <caption id="guests-table-caption" className="sr-only">
-                                Danh sách khách mời
-                            </caption>
-                            <colgroup>
-                                <col />
-                                <col className="w-[7rem] lg:w-[8.5rem]" />
-                                <col className="w-[15rem] lg:w-[16.5rem]" />
-                                <col className="w-[15.5rem]" />
-                            </colgroup>
-                            <thead className="border-b border-hairline bg-paper-soft/70 text-[0.72rem] tracking-[0.16em] text-gold-ink uppercase">
-                                <tr>
-                                    <th scope="col" className="px-5 py-3.5 font-medium">
-                                        Khách mời
-                                    </th>
-                                    <th scope="col" className="px-5 py-3.5 font-medium">
-                                        Mã KM
-                                    </th>
-                                    <th scope="col" className="px-5 py-3.5 font-medium">
-                                        Trạng thái
-                                    </th>
-                                    <th scope="col" className="px-5 py-3.5 text-right font-medium">
-                                        Thao tác
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-hairline/80">
-                                {guestsLoading && guests.length === 0 ? (
+                            <table className="admin-guests-table w-full border-collapse text-left text-sm">
+                                <caption id="guests-table-caption" className="sr-only">
+                                    Danh sách khách mời
+                                </caption>
+                                <colgroup>
+                                    <col />
+                                    <col className="w-[7rem] lg:w-[8.5rem]" />
+                                    <col className="w-[15rem] lg:w-[16.5rem]" />
+                                    <col className="w-[15.5rem]" />
+                                </colgroup>
+                                <thead className="border-b border-hairline bg-paper-soft/70 text-[0.72rem] tracking-[0.16em] text-gold-ink uppercase">
                                     <tr>
-                                        <td colSpan={4} className="px-5 py-12 text-center text-ink-muted">
-                                            Đang tải danh sách khách mời...
-                                        </td>
+                                        <th scope="col" className="px-5 py-3.5 font-medium">
+                                            Khách mời
+                                        </th>
+                                        <th scope="col" className="px-5 py-3.5 font-medium">
+                                            Mã KM
+                                        </th>
+                                        <th scope="col" className="px-5 py-3.5 font-medium">
+                                            Trạng thái
+                                        </th>
+                                        <th scope="col" className="px-5 py-3.5 text-right font-medium">
+                                            Thao tác
+                                        </th>
                                     </tr>
-                                ) : filteredGuests.length === 0 ? (
-                                    <tr>
-                                        <td colSpan={4} className="px-5 py-12 text-center text-ink-muted">
-                                            <MortarboardCrest className="mx-auto mb-3 w-28 opacity-65" />
-                                            {guests.length === 0
-                                                ? "Chưa có khách mời nào. Hãy thêm khách mời đầu tiên ở trên."
-                                                : "Không tìm thấy khách mời phù hợp."}
-                                        </td>
-                                    </tr>
-                                ) : (
-                                    filteredGuests.map((guest, index) => {
-                                        const isEditing = editingId === guest.id;
-                                        const isConfirmingDelete = confirmDeleteId === guest.id;
-                                        const isDeleting = deletingId === guest.id;
+                                </thead>
+                                <tbody className="divide-y divide-hairline/80">
+                                    {guestsLoading && guests.length === 0 ? (
+                                        <tr>
+                                            <td colSpan={4} className="px-5 py-12 text-center text-ink-muted">
+                                                Đang tải danh sách khách mời...
+                                            </td>
+                                        </tr>
+                                    ) : filteredGuests.length === 0 ? (
+                                        <tr>
+                                            <td colSpan={4} className="px-5 py-12 text-center text-ink-muted">
+                                                <MortarboardCrest className="mx-auto mb-3 w-28 opacity-65" />
+                                                {guests.length === 0
+                                                    ? "Chưa có khách mời nào. Hãy thêm khách mời đầu tiên ở trên."
+                                                    : "Không tìm thấy khách mời phù hợp."}
+                                            </td>
+                                        </tr>
+                                    ) : (
+                                        filteredGuests.map((guest, index) => {
+                                            const isEditing = editingId === guest.id;
+                                            const isConfirmingDelete = confirmDeleteId === guest.id;
+                                            const isDeleting = deletingId === guest.id;
 
-                                        return (
-                                            <Fragment key={guest.id}>
-                                                <tr className="transition-colors duration-[150ms] hover:bg-paper-soft/40">
-                                                <th
-                                                    scope="row"
-                                                    className="px-5 py-4 text-[0.94rem] font-medium text-ink"
-                                                >
-                                                    {isEditing ? (
-                                                        <input
-                                                            type="text"
-                                                            aria-label="Sửa tên khách mời"
-                                                            value={editName}
-                                                            onChange={(e) => setEditName(e.target.value)}
-                                                            className={INLINE_INPUT_CLASS}
-                                                        />
-                                                    ) : (
-                                                        <span className="flex min-h-8 items-center">
-                                                            {guest.name}
-                                                        </span>
-                                                    )}
-                                                </th>
-                                                <td
-                                                    data-label="Mã KM"
-                                                    className="px-5 py-4 text-ink-muted tabular-nums"
-                                                >
-                                                    {isEditing ? (
-                                                        <input
-                                                            type="text"
-                                                            aria-label="Sửa mã khách mời"
-                                                            spellCheck={false}
-                                                            autoCapitalize="none"
-                                                            value={editCode}
-                                                            onChange={(e) =>
-                                                                setEditCode(sanitizeGuestCode(e.target.value))
-                                                            }
-                                                            className={INLINE_INPUT_CLASS}
-                                                        />
-                                                    ) : (
-                                                        <div className="flex min-h-8 items-center">
-                                                            <Pill
-                                                                href={`/?k=${encodeURIComponent(guest.code)}`}
-                                                                target="_blank"
-                                                                rel="noopener noreferrer"
-                                                            >
-                                                                {guest.code}
-                                                            </Pill>
-                                                        </div>
-                                                    )}
-                                                </td>
-                                                <td
-                                                    data-label="Trạng thái"
-                                                    className="px-5 py-4 text-ink-muted tabular-nums"
-                                                >
-                                                    {guest.has_viewed ? (
-                                                        <span className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5 whitespace-nowrap sm:justify-start">
-                                                            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                                                                <span
-                                                                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5f7a5a]"
-                                                                    aria-hidden="true"
+                                            return (
+                                                <Fragment key={guest.id}>
+                                                    <tr className="transition-colors duration-[150ms] hover:bg-paper-soft/40">
+                                                        <th
+                                                            scope="row"
+                                                            className="px-5 py-4 text-[0.94rem] font-medium text-ink"
+                                                        >
+                                                            {isEditing ? (
+                                                                <input
+                                                                    type="text"
+                                                                    aria-label="Sửa tên khách mời"
+                                                                    value={editName}
+                                                                    onChange={(e) => setEditName(e.target.value)}
+                                                                    className={INLINE_INPUT_CLASS}
                                                                 />
-                                                                <span>Đã xem</span>
-                                                            </span>
-                                                            {guest.viewed_at && (
-                                                                <>
-                                                                    <span
-                                                                        className="text-gold-ink/60"
-                                                                        aria-hidden="true"
-                                                                    >
-                                                                        ·
-                                                                    </span>
-                                                                    <span className="text-[0.78rem] text-ink-muted">
-                                                                        {formatViewedAt(guest.viewed_at)}
-                                                                    </span>
-                                                                </>
+                                                            ) : (
+                                                                <span className="flex min-h-8 items-center">
+                                                                    {guest.name}
+                                                                </span>
                                                             )}
-                                                        </span>
-                                                    ) : (
-                                                        <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                                                            <span
-                                                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold/80"
-                                                                aria-hidden="true"
-                                                            />
-                                                            <span>Chưa xem</span>
-                                                        </span>
-                                                    )}
-                                                </td>
-                                                <td data-label="Thao tác" className="px-5 py-4">
-                                                    <div className="admin-row-actions flex min-h-8 flex-wrap items-center justify-end gap-1.5 sm:flex-nowrap">
-                                                        {isEditing ? (
-                                                            <>
-                                                                <Button
-                                                                    variant="primary"
-                                                                    size="xs"
-                                                                    disabled={savingEdit}
-                                                                    onClick={() => handleSaveEdit(guest.id)}
-                                                                >
-                                                                    {savingEdit ? "Đang lưu..." : "Lưu"}
-                                                                </Button>
-                                                                <Button
-                                                                    variant="secondary"
-                                                                    size="xs"
-                                                                    disabled={savingEdit}
-                                                                    onClick={cancelEdit}
-                                                                >
-                                                                    Hủy
-                                                                </Button>
-                                                            </>
-                                                        ) : isConfirmingDelete ? (
-                                                            <>
-                                                                <Button
-                                                                    variant="danger"
-                                                                    size="xs"
-                                                                    disabled={isDeleting}
-                                                                    onClick={() => handleDeleteGuest(guest)}
-                                                                >
-                                                                    {isDeleting ? "Đang xóa..." : "Xác nhận xóa"}
-                                                                </Button>
-                                                                <Button
-                                                                    variant="secondary"
-                                                                    size="xs"
-                                                                    disabled={isDeleting}
-                                                                    onClick={() => setConfirmDeleteId(null)}
-                                                                >
-                                                                    Hủy
-                                                                </Button>
-                                                            </>
-                                                        ) : (
-                                                            <>
-                                                                <Tooltip>
-                                                                    <TooltipTrigger
-                                                                        render={
-                                                                            <GuestCopyLinkButton
-                                                                                guest={guest}
-                                                                                onCopied={(item) =>
-                                                                                    announce(
-                                                                                        `Đã copy link mời cho ${item.name}.`,
-                                                                                    )
+                                                        </th>
+                                                        <td
+                                                            data-label="Mã KM"
+                                                            className="px-5 py-4 text-ink-muted tabular-nums"
+                                                        >
+                                                            {isEditing ? (
+                                                                <input
+                                                                    type="text"
+                                                                    aria-label="Sửa mã khách mời"
+                                                                    spellCheck={false}
+                                                                    autoCapitalize="none"
+                                                                    value={editCode}
+                                                                    onChange={(e) =>
+                                                                        setEditCode(sanitizeGuestCode(e.target.value))
+                                                                    }
+                                                                    className={INLINE_INPUT_CLASS}
+                                                                />
+                                                            ) : (
+                                                                <div className="flex min-h-8 items-center">
+                                                                    <Pill
+                                                                        href={`/?k=${encodeURIComponent(guest.code)}`}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                    >
+                                                                        {guest.code}
+                                                                    </Pill>
+                                                                </div>
+                                                            )}
+                                                        </td>
+                                                        <td
+                                                            data-label="Trạng thái"
+                                                            className="px-5 py-4 text-ink-muted tabular-nums"
+                                                        >
+                                                            {guest.has_viewed ? (
+                                                                <span className="inline-flex flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5 whitespace-nowrap sm:justify-start">
+                                                                    <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+                                                                        <span
+                                                                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5f7a5a]"
+                                                                            aria-hidden="true"
+                                                                        />
+                                                                        <span>Đã xem</span>
+                                                                    </span>
+                                                                    {guest.viewed_at && (
+                                                                        <>
+                                                                            <span
+                                                                                className="text-gold-ink/60"
+                                                                                aria-hidden="true"
+                                                                            >
+                                                                                ·
+                                                                            </span>
+                                                                            <span className="text-[0.78rem] text-ink-muted">
+                                                                                {formatViewedAt(guest.viewed_at)}
+                                                                            </span>
+                                                                        </>
+                                                                    )}
+                                                                </span>
+                                                            ) : (
+                                                                <span className="inline-flex items-center gap-1.5 text-ink-muted">
+                                                                    <span
+                                                                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold/80"
+                                                                        aria-hidden="true"
+                                                                    />
+                                                                    <span>Chưa xem</span>
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td data-label="Thao tác" className="px-5 py-4">
+                                                            <div className="admin-row-actions flex min-h-8 flex-wrap items-center justify-end gap-1.5 sm:flex-nowrap">
+                                                                {isEditing ? (
+                                                                    <>
+                                                                        <Button
+                                                                            variant="primary"
+                                                                            size="xs"
+                                                                            disabled={savingEdit}
+                                                                            onClick={() => handleSaveEdit(guest.id)}
+                                                                        >
+                                                                            {savingEdit ? "Đang lưu..." : "Lưu"}
+                                                                        </Button>
+                                                                        <Button
+                                                                            variant="secondary"
+                                                                            size="xs"
+                                                                            disabled={savingEdit}
+                                                                            onClick={cancelEdit}
+                                                                        >
+                                                                            Hủy
+                                                                        </Button>
+                                                                    </>
+                                                                ) : isConfirmingDelete ? (
+                                                                    <>
+                                                                        <Button
+                                                                            variant="danger"
+                                                                            size="xs"
+                                                                            disabled={isDeleting}
+                                                                            onClick={() => handleDeleteGuest(guest)}
+                                                                        >
+                                                                            {isDeleting
+                                                                                ? "Đang xóa..."
+                                                                                : "Xác nhận xóa"}
+                                                                        </Button>
+                                                                        <Button
+                                                                            variant="secondary"
+                                                                            size="xs"
+                                                                            disabled={isDeleting}
+                                                                            onClick={() => setConfirmDeleteId(null)}
+                                                                        >
+                                                                            Hủy
+                                                                        </Button>
+                                                                    </>
+                                                                ) : (
+                                                                    <>
+                                                                        <Tooltip>
+                                                                            <TooltipTrigger
+                                                                                render={
+                                                                                    <GuestCopyLinkButton
+                                                                                        guest={guest}
+                                                                                        onCopied={(item) =>
+                                                                                            announce(
+                                                                                                `Đã copy link mời cho ${item.name}.`,
+                                                                                            )
+                                                                                        }
+                                                                                    />
                                                                                 }
                                                                             />
-                                                                        }
-                                                                    />
-                                                                    <TooltipContent className="tabular-nums">
-                                                                        {buildGuestInviteUrl(guest.code).replace(
-                                                                            /^https?:\/\//,
-                                                                            "",
-                                                                        )}
-                                                                    </TooltipContent>
-                                                                </Tooltip>
-                                                                <Tooltip>
-                                                                    <TooltipTrigger
-                                                                        render={
-                                                                            <AnimateIcon animateOnHover asChild>
-                                                                                <Button
-                                                                                    variant="secondary"
-                                                                                    size="icon-xs"
-                                                                                    aria-label={`Sửa ${guest.name}`}
-                                                                                    onClick={() => startEdit(guest)}
-                                                                                >
-                                                                                    <Pencil
-                                                                                        size={14}
-                                                                                        strokeWidth={1.75}
-                                                                                        aria-hidden="true"
-                                                                                    />
-                                                                                </Button>
-                                                                            </AnimateIcon>
-                                                                        }
-                                                                    />
-                                                                    <TooltipContent>Sửa</TooltipContent>
-                                                                </Tooltip>
-                                                                <Tooltip>
-                                                                    <TooltipTrigger
-                                                                        render={
-                                                                            <AnimateIcon animateOnHover asChild>
-                                                                                <Button
-                                                                                    variant="danger-outline"
-                                                                                    size="icon-xs"
-                                                                                    aria-label={`Xóa ${guest.name}`}
-                                                                                    onClick={() => {
-                                                                                        cancelEdit();
-                                                                                        setConfirmDeleteId(guest.id);
-                                                                                    }}
-                                                                                >
-                                                                                    <Trash2
-                                                                                        size={14}
-                                                                                        strokeWidth={1.75}
-                                                                                        aria-hidden="true"
-                                                                                    />
-                                                                                </Button>
-                                                                            </AnimateIcon>
-                                                                        }
-                                                                    />
-                                                                    <TooltipContent>Xóa</TooltipContent>
-                                                                </Tooltip>
-                                                            </>
-                                                        )}
-                                                    </div>
-                                                </td>
-                                                </tr>
-                                                {index < filteredGuests.length - 1 && (
-                                                    <tr aria-hidden="true" className="admin-guest-separator">
-                                                        <td colSpan={4}>
-                                                            <div className="flex items-center justify-center">
-                                                                <OrnamentalDivider
-                                                                    variant="laurel"
-                                                                    className="w-full opacity-85"
-                                                                />
+                                                                            <TooltipContent className="tabular-nums">
+                                                                                {buildGuestInviteUrl(
+                                                                                    guest.code,
+                                                                                ).replace(/^https?:\/\//, "")}
+                                                                            </TooltipContent>
+                                                                        </Tooltip>
+                                                                        <Tooltip>
+                                                                            <TooltipTrigger
+                                                                                render={
+                                                                                    <AnimateIcon animateOnHover asChild>
+                                                                                        <Button
+                                                                                            variant="secondary"
+                                                                                            size="icon-xs"
+                                                                                            aria-label={`Sửa ${guest.name}`}
+                                                                                            onClick={() =>
+                                                                                                startEdit(guest)
+                                                                                            }
+                                                                                        >
+                                                                                            <Pencil
+                                                                                                size={14}
+                                                                                                strokeWidth={1.75}
+                                                                                                aria-hidden="true"
+                                                                                            />
+                                                                                        </Button>
+                                                                                    </AnimateIcon>
+                                                                                }
+                                                                            />
+                                                                            <TooltipContent>Sửa</TooltipContent>
+                                                                        </Tooltip>
+                                                                        <Tooltip>
+                                                                            <TooltipTrigger
+                                                                                render={
+                                                                                    <AnimateIcon animateOnHover asChild>
+                                                                                        <Button
+                                                                                            variant="danger-outline"
+                                                                                            size="icon-xs"
+                                                                                            aria-label={`Xóa ${guest.name}`}
+                                                                                            onClick={() => {
+                                                                                                cancelEdit();
+                                                                                                setConfirmDeleteId(
+                                                                                                    guest.id,
+                                                                                                );
+                                                                                            }}
+                                                                                        >
+                                                                                            <Trash2
+                                                                                                size={14}
+                                                                                                strokeWidth={1.75}
+                                                                                                aria-hidden="true"
+                                                                                            />
+                                                                                        </Button>
+                                                                                    </AnimateIcon>
+                                                                                }
+                                                                            />
+                                                                            <TooltipContent>Xóa</TooltipContent>
+                                                                        </Tooltip>
+                                                                    </>
+                                                                )}
                                                             </div>
                                                         </td>
                                                     </tr>
-                                                )}
-                                            </Fragment>
-                                        );
-                                    })
-                                )}
-                            </tbody>
-                        </table>
+                                                    {index < filteredGuests.length - 1 && (
+                                                        <tr aria-hidden="true" className="admin-guest-separator">
+                                                            <td colSpan={4}>
+                                                                <div className="flex items-center justify-center">
+                                                                    <OrnamentalDivider
+                                                                        variant="laurel"
+                                                                        className="w-full opacity-85"
+                                                                    />
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    )}
+                                                </Fragment>
+                                            );
+                                        })
+                                    )}
+                                </tbody>
+                            </table>
                         </div>
                     </AutoHeight>
                 </TooltipProvider>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
 import { Navigate, useNavigate } from "react-router";
@@ -13,6 +13,7 @@ import { WaxSealEmblem } from "../components/decorations/WaxSealEmblem";
 import { House } from "../components/icons/House";
 import { TransitionLink } from "../components/TransitionLink";
 import { useAdminSession } from "../hooks/useAdminSession";
+import { usePageMetadata } from "../hooks/usePageMetadata";
 import { isSupabaseConfigured } from "../lib/supabase";
 import { signInAdmin } from "../services/admin";
 
@@ -26,13 +27,12 @@ export function LoginPage() {
     const [signingIn, setSigningIn] = useState(false);
     const [authError, setAuthError] = useState("");
 
-    useEffect(() => {
-        const previousTitle = document.title;
-        document.title = "Đăng nhập · Trọng Nguyên Tốt Nghiệp";
-        return () => {
-            document.title = previousTitle;
-        };
-    }, []);
+    usePageMetadata({
+        title: "Đăng nhập · Trọng Nguyên Tốt Nghiệp",
+        description: "Đăng nhập quản lý danh sách khách mời Lễ Tốt Nghiệp Phạm Trọng Nguyên — 2027.",
+        robots: "noindex, nofollow, noarchive",
+        url: "https://bintotnghiep.vercel.app/dang-nhap",
+    });
 
     async function handleSignIn(event) {
         event.preventDefault();
@@ -171,78 +171,78 @@ export function LoginPage() {
                                 <p className="mt-1.5 mb-8 text-[0.88rem] text-ink-muted">Quản lý danh sách khách mời</p>
                             </div>
 
-                        <form onSubmit={handleSignIn} className="flex flex-col gap-6">
-                            <div>
-                                <label
-                                    htmlFor="admin-email"
-                                    className="mb-1 flex items-center gap-2 text-[0.72rem] font-medium tracking-[0.2em] text-gold-ink uppercase"
-                                >
-                                    <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
-                                    <span>Email</span>
-                                </label>
-                                <input
-                                    id="admin-email"
-                                    name="email"
-                                    type="email"
-                                    autoComplete="username"
-                                    spellCheck={false}
-                                    enterKeyHint="next"
-                                    required
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    className="stationery-input"
-                                    placeholder="admin@datphan.net"
-                                />
-                            </div>
-
-                            <div>
-                                <label
-                                    htmlFor="admin-password"
-                                    className="mb-1 flex items-center gap-2 text-[0.72rem] font-medium tracking-[0.2em] text-gold-ink uppercase"
-                                >
-                                    <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
-                                    <span>Mật khẩu</span>
-                                </label>
-                                <div className="relative">
-                                    <input
-                                        id="admin-password"
-                                        name="password"
-                                        type={showPassword ? "text" : "password"}
-                                        autoComplete="current-password"
-                                        enterKeyHint="done"
-                                        required
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        className="stationery-input pr-14"
-                                        placeholder="••••••••"
-                                    />
-                                    <button
-                                        type="button"
-                                        aria-pressed={showPassword}
-                                        onClick={() => setShowPassword((current) => !current)}
-                                        className="absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer rounded border-0 bg-transparent px-2 py-1 text-[0.8rem] text-gold-ink transition-colors duration-[160ms] ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                            <form onSubmit={handleSignIn} className="flex flex-col gap-6">
+                                <div>
+                                    <label
+                                        htmlFor="admin-email"
+                                        className="mb-1 flex items-center gap-2 text-[0.72rem] font-medium tracking-[0.2em] text-gold-ink uppercase"
                                     >
-                                        {showPassword ? "Ẩn" : "Hiện"}
-                                    </button>
+                                        <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+                                        <span>Email</span>
+                                    </label>
+                                    <input
+                                        id="admin-email"
+                                        name="email"
+                                        type="email"
+                                        autoComplete="username"
+                                        spellCheck={false}
+                                        enterKeyHint="next"
+                                        required
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="stationery-input"
+                                        placeholder="admin@datphan.net"
+                                    />
                                 </div>
-                            </div>
 
-                            {authError && (
-                                <p role="alert" className="m-0 text-sm text-[#8f2d2d]">
-                                    {authError}
-                                </p>
-                            )}
+                                <div>
+                                    <label
+                                        htmlFor="admin-password"
+                                        className="mb-1 flex items-center gap-2 text-[0.72rem] font-medium tracking-[0.2em] text-gold-ink uppercase"
+                                    >
+                                        <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+                                        <span>Mật khẩu</span>
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            id="admin-password"
+                                            name="password"
+                                            type={showPassword ? "text" : "password"}
+                                            autoComplete="current-password"
+                                            enterKeyHint="done"
+                                            required
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            className="stationery-input pr-14"
+                                            placeholder="••••••••"
+                                        />
+                                        <button
+                                            type="button"
+                                            aria-pressed={showPassword}
+                                            onClick={() => setShowPassword((current) => !current)}
+                                            className="absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer rounded border-0 bg-transparent px-2 py-1 text-[0.8rem] text-gold-ink transition-colors duration-[160ms] ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                        >
+                                            {showPassword ? "Ẩn" : "Hiện"}
+                                        </button>
+                                    </div>
+                                </div>
 
-                            <Button
-                                type="submit"
-                                variant="primary"
-                                size="md"
-                                disabled={signingIn}
-                                className="mt-2 w-full"
-                            >
-                                {signingIn ? "Đang đăng nhập..." : "Đăng nhập"}
-                            </Button>
-                        </form>
+                                {authError && (
+                                    <p role="alert" className="m-0 text-sm text-[#8f2d2d]">
+                                        {authError}
+                                    </p>
+                                )}
+
+                                <Button
+                                    type="submit"
+                                    variant="primary"
+                                    size="md"
+                                    disabled={signingIn}
+                                    className="mt-2 w-full"
+                                >
+                                    {signingIn ? "Đang đăng nhập..." : "Đăng nhập"}
+                                </Button>
+                            </form>
                         </div>
                     </div>
                 </div>

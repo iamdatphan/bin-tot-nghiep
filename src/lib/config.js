@@ -1,13 +1,9 @@
 export const graduationConfig = {
-    scriptHeading: "Tốt nghiệp",
     year: "2027",
     graduateFullName: "Phạm Trọng Nguyên",
     university: "Trường Đại học Công nghệ Kỹ thuật TPHCM",
     universityLine1: "Trường Đại học",
     universityLine2: "Công nghệ Kỹ thuật TPHCM",
-    scrollCueLabel: "Thông tin",
-    invitationTitle: "Trân trọng kính mời",
-    invitationConnector: "đến dự lễ tốt nghiệp của",
     fallbackGuestName: "Anh chị em bạn dì",
 
     ceremonyDetails: [
@@ -36,10 +32,6 @@ export const graduationConfig = {
     ],
 
     calendarEvent: {
-        buttonLabel: "Thêm vào lịch",
-        googleLabel: "Google Calendar",
-        icsLabel: "Apple / Outlook (.ics)",
-        downloadedLabel: "Đã tải file lịch (.ics)",
         title: "Phạm Trọng Nguyên tốt nghiệp",
         startUtc: "20270109T090000Z", // 16:00 ICT (UTC+7) on 09/01/2027
         endUtc: "20270109T100000Z", // 17:00 ICT (UTC+7) on 09/01/2027
@@ -49,8 +41,4 @@ export const graduationConfig = {
         mapsUrl: "https://maps.app.goo.gl/Y2nX29jbUHdNMDEX7",
         fileName: "bin-tot-nghiep.ics",
     },
-
-    footerScript: "Cảm ơn",
-    footerScriptSub: "và hẹn gặp lại",
-    footerNote: "Phạm Trọng Nguyên · 2027",
 };

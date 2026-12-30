@@ -4,7 +4,7 @@ import { Effect } from "@animate-ui/react/primitives/effects/effect";
 import { GradientText } from "@animate-ui/react/primitives/texts/gradient";
 import { useNavigate } from "react-router";
 
-import { graduationConfig } from "../config/graduation";
+import { graduationConfig } from "../lib/config";
 import { buildGoogleCalendarUrl, downloadIcsFile } from "../utils/calendar";
 import { CalendarDays } from "./animate-ui/icons/CalendarDays";
 import { Download } from "./animate-ui/icons/Download";
@@ -150,7 +150,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                             />
                             <h2 id="invitation-heading" className="m-0 flex min-w-0 flex-col items-center">
                                 <span className="font-display block text-[clamp(1.15rem,0.98rem+0.8vw,1.7rem)] leading-[1.3] font-normal tracking-[0.06em] text-gold-ink">
-                                    {graduationConfig.invitationTitle}
+                                    Trân trọng kính mời
                                 </span>
                                 <span
                                     aria-busy={isLoading ? "true" : undefined}
@@ -179,7 +179,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                         </div>
 
                         <p className="mt-4 mb-0 text-[0.95rem] leading-[1.7] text-ink-muted">
-                            {graduationConfig.invitationConnector}{" "}
+                            đến dự lễ tốt nghiệp của{" "}
                             <span className="font-medium whitespace-nowrap text-ink">
                                 {graduationConfig.graduateFullName}
                             </span>
@@ -293,7 +293,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                             aria-hidden="true"
                             className="shrink-0 overflow-visible"
                         />
-                        <span>{graduationConfig.calendarEvent.buttonLabel}</span>
+                        <span>Thêm vào lịch</span>
                     </Button>
 
                     <AutoHeight id="calendar-options" deps={[calendarOpen, icsStatus]} className="w-full">
@@ -305,7 +305,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                             >
                                 <Button asChild variant="secondary" size="sm">
                                     <a href={googleCalendarUrl} target="_blank" rel="noopener noreferrer">
-                                        <span>{graduationConfig.calendarEvent.googleLabel}</span>
+                                        <span>Google Calendar</span>
                                         <ExternalLink
                                             size={14}
                                             strokeWidth={1.75}
@@ -321,8 +321,8 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                                 <Button variant="secondary" size="sm" onClick={handleDownloadIcs}>
                                     <span>
                                         {icsStatus === "downloaded"
-                                            ? graduationConfig.calendarEvent.downloadedLabel
-                                            : graduationConfig.calendarEvent.icsLabel}
+                                            ? "Đã tải file lịch (.ics)"
+                                            : "Apple / Outlook (.ics)"}
                                     </span>
                                     {icsStatus === "downloaded" ? (
                                         <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -352,7 +352,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                     </AutoHeight>
 
                     <span className="sr-only" aria-live="polite">
-                        {icsStatus === "downloaded" ? graduationConfig.calendarEvent.downloadedLabel : ""}
+                        {icsStatus === "downloaded" ? "Đã tải file lịch (.ics)" : ""}
                     </span>
                 </Effect>
 
@@ -360,13 +360,13 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                 <footer className="relative z-10 mt-20 border-t border-hairline pt-12 text-center">
                     <Effect inView inViewOnce fade blur={{ initialBlur: 4, blur: 0 }}>
                         <p className="font-script m-0 text-[clamp(2.5rem,1.8rem+2.4vw,3.8rem)] leading-[1.45] font-normal text-ink">
-                            {graduationConfig.footerScript}
+                            Cảm ơn
                         </p>
                         <p className="font-script -mt-1 mb-0 text-[clamp(2.1rem,1.55rem+1.9vw,3.1rem)] leading-[1.45] font-normal text-ink">
-                            {graduationConfig.footerScriptSub}
+                            và hẹn gặp lại
                         </p>
                         <p className="mt-4 mb-0 text-[0.82rem] tracking-[0.14em] text-ink-muted uppercase">
-                            {graduationConfig.footerNote}
+                            {graduationConfig.graduateFullName} · {graduationConfig.year}
                         </p>
                     </Effect>
                     <Effect
