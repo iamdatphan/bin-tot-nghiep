@@ -1,4 +1,4 @@
-# Bin Tốt Nghiệp — 2026
+# Bin Tốt Nghiệp — 2027
 
 A minimal graduation ceremony announcement website for **Phạm Trọng Nguyên** (Trường Đại học Công nghệ Kỹ thuật TPHCM), styled like a warm printed invitation card.
 
@@ -9,7 +9,7 @@ A minimal graduation ceremony announcement website for **Phạm Trọng Nguyên*
 - **Animation:** [Animate UI](https://animate-ui.com/) (`@animate-ui/react`), [Motion](https://motion.dev/)
 - **Fonts:**
     - **WindSong** (Google Fonts) — calligraphic headings
-    - **DFVN Catchy Mager** (local `.otf`) — `2026` artwork
+    - **DFVN Catchy Mager** (local `.otf`) — `2027` artwork
     - **Be Vietnam Pro** (Google Fonts) — body and UI text
 
 ## Project Structure
@@ -57,6 +57,21 @@ npm run build
 # Preview production build locally
 npm run preview
 ```
+
+## Personalized Guest Invitations (`/?k=<code>`)
+
+Visiting `/?k=<code>` (for example `/?k=ndhn`) looks up the guest alias in the Supabase `guests` table and displays the personalized invitation letter inside the homepage's `#thong-tin` section. When no `k` query parameter is provided—or the code does not match any guest—the invitation displays the fallback name `"Anh chị em bạn dì"`.
+
+### Setup
+
+1. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor to create the `guests` table and RLS policies (`select` for `anon`, and column-scoped `update` on `has_viewed` and `viewed_at`).
+2. Copy [`.env.example`](.env.example) to `.env` or `.env.local` and fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` (`VITE_SUPABASE_ANON_KEY` is also supported as a fallback). (For production, configure the same environment variables in Vercel.)
+3. Add guest rows with unique lowercase `code` values. View tracking updates `has_viewed` and `viewed_at` automatically when those columns exist.
+
+### Caching & Preview Fallback
+
+- Guests fetched from Supabase are cached in a single browser `localStorage` key (`bin-tot-nghiep:guest`, 30-day TTL). Once `?k=<code>` resolves, the parameter is stripped from the URL via `history.replace` while continuing to show the guest's name on future visits to `/`.
+- `/test` previews the invitation card using the fallback name `"Anh chị em bạn dì"` when no `?k=<code>` query parameter is supplied (configurable via `fallbackGuestName` in [`src/config/graduation.js`](src/config/graduation.js)).
 
 ## Customization
 

@@ -27,7 +27,7 @@ export function downloadIcsFile(event) {
     const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Bin Tot Nghiep//2026//VI",
+        "PRODID:-//Bin Tot Nghiep//2027//VI",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VEVENT",

@@ -8,13 +8,14 @@
     font-display: swap;
 }
 
-:root {
-    --bg-paper: #faf7f2;
-    --bg-paper-soft: #f3eee4;
-    --ink-primary: #2e2b27;
-    --ink-muted: #5c564d;
-    --accent-gold: #c7b89e;
-    --border-hairline: #ddd3c2;
+@theme {
+    --color-paper: #faf7f2;
+    --color-paper-soft: #f3eee4;
+    --color-ink: #2e2b27;
+    --color-ink-muted: #5c564d;
+    --color-gold: #c7b89e;
+    --color-gold-ink: #7a6648;
+    --color-hairline: #ddd3c2;
 
     --font-script: "WindSong", cursive;
     --font-display: "DFVN Catchy Mager", Georgia, serif;
@@ -34,8 +35,8 @@
 
     body {
         font-family: var(--font-sans);
-        color: var(--ink-primary);
-        background-color: var(--bg-paper);
+        color: var(--color-ink);
+        background-color: var(--color-paper);
         background-image: radial-gradient(
             ellipse 80% 60% at 50% 0%,
             rgba(255, 253, 249, 0.85) 0%,
@@ -59,28 +60,6 @@
     background-size: 240px 240px;
 }
 
-.font-script {
-    font-family: var(--font-script);
-}
-
-.font-display {
-    font-family: var(--font-display);
-}
-
-.hero-script-heading {
-    display: inline-block;
-    font-family: var(--font-script);
-    font-weight: 400;
-    font-size: clamp(2.2rem, 1.2rem + 2.8vw, 4rem);
-    line-height: 1.45;
-    color: var(--ink-primary);
-    padding-top: 0.42em;
-    padding-bottom: 0.1em;
-    padding-right: 0.25em;
-    transform: rotate(-11deg);
-    transform-origin: left center;
-}
-
 .scroll-progress-bar {
     position: fixed;
     top: 0;
@@ -90,10 +69,10 @@
     z-index: 60;
     transform-origin: left center;
     pointer-events: none;
-    background: linear-gradient(90deg, #c7b89e 0%, #8e7a5b 60%, #2e2b27 100%);
+    background: linear-gradient(90deg, var(--color-gold) 0%, #8e7a5b 60%, var(--color-ink) 100%);
 }
 
-/* Monumental editorial 2 [portrait] 2 6 stage */
+/* Monumental editorial 2 [portrait] 2 7 stage */
 .hero-stage-wrap {
     width: min(100%, 64rem, max(16rem, calc((100svh - 15rem) * 1.92)));
     margin-inline: auto;
@@ -125,7 +104,7 @@
     z-index: 3;
 }
 
-/* Raised middle-right "2" sitting behind the circle edge & sticking into the "6" */
+/* Raised middle-right "2" sitting behind the circle edge & sticking into the "7" */
 .hero-numeral-mid {
     left: 53.5%;
     top: 2%;
@@ -133,7 +112,7 @@
     z-index: 1;
 }
 
-/* Lower-right "6" nestled tightly against the base bar of the middle "2" */
+/* Lower-right "7" nestled tightly against the base bar of the middle "2" */
 .hero-numeral-right {
     left: 67.5%;
     top: 28%;
@@ -182,7 +161,7 @@
     border-radius: 50%;
     overflow: hidden;
     z-index: 2;
-    background-color: var(--bg-paper-soft);
+    background-color: var(--color-paper-soft);
     box-shadow:
         0 18px 42px -24px rgba(46, 43, 39, 0.32),
         inset 0 0 0 1px rgba(46, 43, 39, 0.06);
@@ -197,7 +176,7 @@
     display: block;
 }
 
-/* Diagonal cascade 2 → 0 → 2 → 6 mobile hero layout */
+/* Diagonal cascade 2 -> 0 -> 2 -> 7 mobile hero layout */
 @media (max-width: 639px) {
     .hero-stage-wrap {
         width: min(100%, 24rem, max(14rem, calc((100svh - 17.5rem) * 0.78)));
@@ -207,7 +186,6 @@
         aspect-ratio: 340 / 435;
     }
 
-    /* First "2" overlaying the upper-left edge of the circular portrait */
     .hero-numeral-left {
         left: 9%;
         top: 3%;
@@ -215,7 +193,6 @@
         z-index: 3;
     }
 
-    /* Concentric scalloped ring & circular portrait (cx=50%, cy=36%) */
     .hero-scallop {
         left: 20.25%;
         top: 12.75%;
@@ -230,7 +207,6 @@
         z-index: 2;
     }
 
-    /* Second "2" overlaying the lower-right edge of the portrait, kissing "6" */
     .hero-numeral-mid {
         left: 52%;
         top: 44%;
@@ -238,7 +214,6 @@
         z-index: 3;
     }
 
-    /* "6" continuing the diagonal flow toward bottom-right */
     .hero-numeral-right {
         left: 69%;
         top: 56.8%;
@@ -247,7 +222,6 @@
     }
 }
 
-/* Bottom row typography */
 .hero-name {
     font-family: var(--font-display);
     font-weight: 700;
@@ -258,7 +232,7 @@
     font-size: clamp(1.1rem, 0.72rem + 1.3vw, 2rem);
     line-height: 1.25;
     letter-spacing: 0.1em;
-    color: var(--ink-primary);
+    color: var(--color-ink);
     padding-block: 0.12em;
     text-wrap: balance;
 }
@@ -269,116 +243,53 @@
     }
 }
 
-.hero-university {
-    font-family: var(--font-display);
-    font-weight: 400;
-    text-transform: uppercase;
-    font-size: clamp(0.92rem, 0.7rem + 0.75vw, 1.32rem);
-    line-height: 1.35;
-    letter-spacing: 0.09em;
-    color: var(--ink-primary);
+/* Guest name skeleton placeholder while fetching invitation from Supabase */
+.guest-name-skeleton[aria-busy="true"] {
+    --skeleton-tone: color-mix(in oklab, var(--color-paper-soft) 84%, var(--color-ink));
+    --skeleton-highlight: color-mix(in oklab, var(--color-paper) 92%, var(--color-gold));
 }
 
-.scroll-cue {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    transition: color 180ms ease;
+.guest-name-skeleton[aria-busy="true"] :is(h1, .guest-name-text) {
+    display: block;
+    min-block-size: 1lh;
+    width: min(100%, 14rem);
+    margin-inline: auto;
+    border-radius: 0.35rem;
+    color: transparent;
+    user-select: none;
+    overflow: hidden;
+    background-color: var(--skeleton-tone);
 }
 
-.scroll-cue:hover,
-.scroll-cue:focus-visible {
-    color: var(--ink-primary);
-}
-
-.scroll-cue-arrow {
-    transition: transform 220ms ease;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .scroll-cue:hover .scroll-cue-arrow {
-        transform: translateY(3px);
+@keyframes guest-skeleton-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
     }
 }
 
-.detail-card {
-    border-top: 1px solid var(--border-hairline);
-    padding-top: 1.5rem;
+@media (prefers-reduced-motion: no-preference) {
+    .guest-name-skeleton[aria-busy="true"] :is(h1, .guest-name-text) {
+        background-image: linear-gradient(
+            110deg,
+            transparent 25%,
+            var(--skeleton-highlight) 50%,
+            transparent 75%
+        );
+        background-size: 200% 100%;
+        animation: guest-skeleton-shimmer 1.6s linear infinite;
+    }
 }
 
-.action-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: 1px solid var(--border-hairline);
-    background-color: transparent;
-    color: var(--ink-primary);
-    padding: 0.55rem 1.05rem;
-    border-radius: 9999px;
-    font-size: 0.82rem;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    transition:
-        background-color 180ms ease,
-        border-color 180ms ease,
-        color 180ms ease;
-}
+@media (forced-colors: active) {
+    .guest-name-skeleton[aria-busy="true"] {
+        --skeleton-tone: GrayText;
+        --skeleton-highlight: GrayText;
+    }
 
-.action-button:hover,
-.action-button:focus-visible,
-.action-button[aria-expanded="true"] {
-    background-color: var(--bg-paper-soft);
-    border-color: var(--accent-gold);
-}
-
-.action-sub-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    border: 1px solid var(--border-hairline);
-    background-color: rgba(255, 253, 249, 0.55);
-    color: var(--ink-primary);
-    padding: 0.45rem 0.9rem;
-    border-radius: 9999px;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    text-decoration: none;
-    transition:
-        background-color 180ms ease,
-        border-color 180ms ease,
-        color 180ms ease;
-}
-
-.action-sub-button:hover,
-.action-sub-button:focus-visible {
-    background-color: var(--bg-paper-soft);
-    border-color: var(--accent-gold);
-}
-
-.action-button:focus-visible,
-.action-sub-button:focus-visible,
-.scroll-cue:focus-visible {
-    outline: 2px solid var(--ink-primary);
-    outline-offset: 3px;
-}
-
-.footer-script {
-    font-family: var(--font-script);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.8rem);
-    line-height: 1.45;
-    color: var(--ink-primary);
-}
-
-.footer-script-sub {
-    font-family: var(--font-script);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 1.55rem + 1.9vw, 3.1rem);
-    line-height: 1.45;
-    color: var(--ink-primary);
+    .guest-name-skeleton[aria-busy="true"] :is(h1, .guest-name-text) {
+        forced-color-adjust: none;
+    }
 }

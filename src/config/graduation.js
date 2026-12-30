@@ -1,14 +1,14 @@
 export const graduationConfig = {
     scriptHeading: "Tốt nghiệp",
-    year: "2026",
+    year: "2027",
     graduateFullName: "Phạm Trọng Nguyên",
     university: "Trường Đại học Công nghệ Kỹ thuật TPHCM",
     universityLine1: "Trường Đại học",
     universityLine2: "Công nghệ Kỹ thuật TPHCM",
     scrollCueLabel: "Thông tin buổi lễ",
     invitationTitle: "Trân trọng kính mời",
-    invitationBody:
-        "Khép lại một chặng đường thanh xuân rực rỡ, mở ra một hành trình mới. Trân trọng kính mời gia đình và bạn bè cùng chung vui trong ngày lễ tốt nghiệp của Phạm Trọng Nguyên.",
+    invitationConnector: "đến dự lễ tốt nghiệp của",
+    fallbackGuestName: "Anh chị em bạn dì",
 
     ceremonyDetails: [
         {
@@ -20,7 +20,7 @@ export const graduationConfig = {
         {
             id: "location",
             label: "Địa điểm",
-            value: "Trường Đại học Công nghệ Kỹ thuật TPHCM",
+            value: "Trường Đại học Công\u00A0nghệ Kỹ thuật TPHCM",
             note: "Hội trường A",
         },
         {
@@ -52,5 +52,5 @@ export const graduationConfig = {
 
     footerScript: "Cảm ơn",
     footerScriptSub: "và hẹn gặp lại",
-    footerNote: "Phạm Trọng Nguyên · 2026",
+    footerNote: "Phạm Trọng Nguyên · 2027",
 };
