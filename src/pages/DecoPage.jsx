@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimateIcon } from "@animate-ui/react/icons";
-import { Link } from "react-router";
 
 import {
     BotanicalSprig,
@@ -14,6 +13,7 @@ import {
 } from "../components/decorations";
 import { Button } from "../components/Button";
 import { House } from "../components/icons/House";
+import { TransitionLink } from "../components/TransitionLink";
 import { graduationConfig } from "../config/graduation";
 
 const SURFACE_OPTIONS = [
@@ -106,10 +106,10 @@ export function DecoPage() {
                     <nav aria-label="Điều hướng chính">
                         <AnimateIcon animateOnHover asChild>
                             <Button asChild variant="ghost" size="sm">
-                                <Link to="/">
+                                <TransitionLink to="/" transitionTypes={["nav-back"]}>
                                     <House size={15} strokeWidth={1.75} aria-hidden="true" />
                                     <span>Trang chủ</span>
-                                </Link>
+                                </TransitionLink>
                             </Button>
                         </AnimateIcon>
                     </nav>
@@ -631,12 +631,13 @@ export function DecoPage() {
                     <p className="m-0 text-[0.8125rem] leading-[1.5] text-ink-muted tabular-nums">
                         {graduationConfig.footerNote}
                     </p>
-                    <Link
+                    <TransitionLink
                         to="/"
+                        transitionTypes={["nav-back"]}
                         className="text-[0.8125rem] leading-[1.5] font-medium text-ink underline decoration-gold underline-offset-4 transition-colors duration-[180ms] ease-out hover:text-gold-ink hover:decoration-ink focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                     >
                         Trang chính
-                    </Link>
+                    </TransitionLink>
                 </div>
             </footer>
         </div>

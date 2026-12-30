@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
-import { Link, Navigate, useNavigate } from "react-router";
+import { Navigate, useNavigate } from "react-router";
 
 import { Button } from "../components/Button";
 import { BotanicalSprig } from "../components/decorations/BotanicalSprig";
@@ -11,6 +11,7 @@ import { MortarboardCrest } from "../components/decorations/MortarboardCrest";
 import { StarburstConstellation } from "../components/decorations/StarburstConstellation";
 import { WaxSealEmblem } from "../components/decorations/WaxSealEmblem";
 import { House } from "../components/icons/House";
+import { TransitionLink } from "../components/TransitionLink";
 import { useAdminSession } from "../hooks/useAdminSession";
 import { isSupabaseConfigured } from "../lib/supabase";
 import { signInAdmin } from "../services/admin";
@@ -58,7 +59,9 @@ export function LoginPage() {
                         Chưa cấu hình <code>VITE_SUPABASE_URL</code> và <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.
                     </p>
                     <Button asChild variant="ghost" size="sm">
-                        <Link to="/">Trang chủ</Link>
+                        <TransitionLink to="/" transitionTypes={["nav-back"]}>
+                            Trang chủ
+                        </TransitionLink>
                     </Button>
                 </div>
             </div>
@@ -112,10 +115,10 @@ export function LoginPage() {
                     <div className="mb-3 flex justify-start">
                         <AnimateIcon animateOnHover asChild>
                             <Button asChild variant="ghost" size="sm">
-                                <Link to="/">
+                                <TransitionLink to="/" transitionTypes={["nav-back"]}>
                                     <House size={15} strokeWidth={1.75} aria-hidden="true" />
                                     <span>Trang chủ</span>
-                                </Link>
+                                </TransitionLink>
                             </Button>
                         </AnimateIcon>
                     </div>
