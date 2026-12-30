@@ -1,8 +1,8 @@
-import { Link } from "react-router";
 import { useEffect } from "react";
 
 import { Button } from "../components/Button";
 import { SeparatorTest } from "../components/test/SeparatorTest";
+import { TransitionLink } from "../components/TransitionLink";
 
 export function TestPage() {
     useEffect(() => {
@@ -18,7 +18,7 @@ export function TestPage() {
             <div className="mx-auto max-w-[68rem]">
                 <header className="mb-14 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-6">
                     <Button asChild variant="ghost" size="sm">
-                        <Link to="/">
+                        <TransitionLink to="/" transitionTypes={["nav-back"]}>
                             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                                 <path
                                     d="M13 8H3m0 0l4-4M3 8l4 4"
@@ -29,7 +29,7 @@ export function TestPage() {
                                 />
                             </svg>
                             <span>Trang chính</span>
-                        </Link>
+                        </TransitionLink>
                     </Button>
                     <h1 className="m-0 text-sm font-medium tracking-[0.04em] text-ink-muted">
                         Trang thử nghiệm · /test

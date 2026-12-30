@@ -1,9 +1,9 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { addTransitionType, Fragment, startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { CopyButton, CopyButtonIcon, useCopyButton } from "@animate-ui/react/primitives/buttons/copy";
 import { AutoHeight } from "@animate-ui/react/primitives/effects/auto-height";
 import { CountingNumber } from "@animate-ui/react/primitives/texts/counting-number";
-import { Link, Navigate, useNavigate } from "react-router";
+import { Navigate, useNavigate } from "react-router";
 
 import {
     AlertDialog,
@@ -31,6 +31,7 @@ import { Search } from "../components/icons/Search";
 import { Trash2 } from "../components/icons/Trash2";
 import { Pill } from "../components/Pill";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../components/Tooltip";
+import { TransitionLink } from "../components/TransitionLink";
 import { useAdminSession } from "../hooks/useAdminSession";
 import { isSupabaseConfigured } from "../lib/supabase";
 import {
@@ -237,7 +238,10 @@ export function AdminPage() {
         await signOutAdmin();
         setGuests([]);
         setHasLoadedGuests(false);
-        navigate("/", { replace: true });
+        startTransition(() => {
+            addTransitionType?.("nav-back");
+            navigate("/", { replace: true });
+        });
     }
 
     function handleNewNameChange(event) {
@@ -347,7 +351,9 @@ export function AdminPage() {
                         Chưa cấu hình <code>VITE_SUPABASE_URL</code> và <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.
                     </p>
                     <Button asChild variant="ghost" size="sm">
-                        <Link to="/">Trang chủ</Link>
+                        <TransitionLink to="/" transitionTypes={["nav-back"]}>
+                            Trang chủ
+                        </TransitionLink>
                     </Button>
                 </div>
             </div>
@@ -420,14 +426,15 @@ export function AdminPage() {
                 <header className="flex flex-wrap items-center justify-between gap-4 pb-3">
                     <div className="flex items-center">
                         <AnimateIcon animateOnHover asChild>
-                            <Link
+                            <TransitionLink
                                 to="/"
+                                transitionTypes={["nav-back"]}
                                 aria-label="Trang chủ"
                                 title="Trang chủ"
                                 className="mr-3 inline-flex -translate-y-[3px] items-center justify-center rounded-md text-gold-ink transition-colors duration-[160ms] ease-out hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                             >
                                 <House size={26} strokeWidth={1.6} aria-hidden="true" />
-                            </Link>
+                            </TransitionLink>
                         </AnimateIcon>
                         <span className="mr-4 h-7 w-px -translate-y-[2px] bg-hairline" aria-hidden="true" />
                         <h1 className="font-display m-0 text-[clamp(1.85rem,1.4rem+1.4vw,2.5rem)] leading-none font-normal tracking-[0.015em] text-ink">
@@ -462,7 +469,7 @@ export function AdminPage() {
                     <div className="flex flex-col justify-between">
                         <dt className="mb-1.5 flex items-center gap-1.5 text-[0.66rem] font-medium tracking-[0.1em] text-gold-ink uppercase sm:gap-2 sm:text-[0.7rem] sm:tracking-[0.18em]">
                             <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
-                            <span>Số khách mời</span>
+                            <span>Khách mời</span>
                         </dt>
                         <dd className="font-display ledger-numeral m-0 text-[clamp(1.85rem,1.4rem+1.3vw,2.45rem)] leading-[1.1] text-ink lining-nums tabular-nums">
                             <CountingNumber
