@@ -1,4 +1,4 @@
-import { graduationConfig } from "../../config/graduation";
+import { graduationConfig } from "../lib/config";
 
 const OPTIONS = [
     {
@@ -77,7 +77,7 @@ function CeremonyColumnContent({ item, diamondLabel }) {
     );
 }
 
-export function SeparatorTest() {
+export function SeparatorSamples() {
     return (
         <div className="flex flex-col gap-20">
             {OPTIONS.map((option) => (

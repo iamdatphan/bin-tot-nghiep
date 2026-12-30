@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router";
 
-import { RootLayout } from "./layouts/RootLayout";
-import { HomePage } from "./pages/HomePage";
+import { RootLayout } from "./components/RootLayout";
+import { Home } from "./pages/Home";
 import { TestPage } from "./pages/TestPage";
 
 const AdminPage = lazy(() => import("./pages/AdminPage"));
@@ -13,7 +13,7 @@ export function App() {
     return (
         <Routes>
             <Route element={<RootLayout />}>
-                <Route index element={<HomePage />} />
+                <Route index element={<Home />} />
                 <Route
                     path="dang-nhap"
                     element={

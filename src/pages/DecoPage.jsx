@@ -14,7 +14,7 @@ import {
 import { Button } from "../components/Button";
 import { House } from "../components/icons/House";
 import { TransitionLink } from "../components/TransitionLink";
-import { graduationConfig } from "../config/graduation";
+import { graduationConfig } from "../lib/config";
 
 const SURFACE_OPTIONS = [
     { id: "paper", label: "Giấy kem" },
@@ -573,7 +573,7 @@ export function DecoPage() {
                                         className="font-display m-0 text-[1.375rem] leading-[1.3] font-normal tracking-[0.04em]"
                                         style={{ color: "var(--deco-gold-text)" }}
                                     >
-                                        {graduationConfig.invitationTitle}
+                                        Trân trọng kính mời
                                     </p>
 
                                     <p
@@ -596,7 +596,7 @@ export function DecoPage() {
                                         className="m-0 text-[0.9375rem] leading-[1.65]"
                                         style={{ color: "var(--deco-muted)" }}
                                     >
-                                        {graduationConfig.invitationConnector}{" "}
+                                        đến dự lễ tốt nghiệp của{" "}
                                         <span className="font-medium whitespace-nowrap" style={{ color: "var(--deco-ink)" }}>
                                             {graduationConfig.graduateFullName}
                                         </span>
@@ -629,7 +629,7 @@ export function DecoPage() {
             <footer className="border-t border-hairline bg-paper-soft/45">
                 <div className="mx-auto flex max-w-[74rem] flex-wrap items-center justify-between gap-4 px-5 py-7 sm:px-10 lg:px-12">
                     <p className="m-0 text-[0.8125rem] leading-[1.5] text-ink-muted tabular-nums">
-                        {graduationConfig.footerNote}
+                        {graduationConfig.graduateFullName} · {graduationConfig.year}
                     </p>
                     <TransitionLink
                         to="/"

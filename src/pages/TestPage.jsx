@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 import { Button } from "../components/Button";
-import { SeparatorTest } from "../components/test/SeparatorTest";
+import { SeparatorSamples } from "../components/SeparatorSamples";
 import { TransitionLink } from "../components/TransitionLink";
 
 export function TestPage() {
@@ -31,13 +31,11 @@ export function TestPage() {
                             <span>Trang chính</span>
                         </TransitionLink>
                     </Button>
-                    <h1 className="m-0 text-sm font-medium tracking-[0.04em] text-ink-muted">
-                        Trang thử nghiệm · /test
-                    </h1>
+                    <h1 className="m-0 text-sm font-medium tracking-[0.04em] text-ink-muted">Sân chơi giới trẻ</h1>
                 </header>
 
                 <main className="pb-12">
-                    <SeparatorTest />
+                    <SeparatorSamples />
                 </main>
             </div>
         </div>

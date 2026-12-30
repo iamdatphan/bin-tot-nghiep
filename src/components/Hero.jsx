@@ -5,16 +5,16 @@ import { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
 import { ArrowDown } from "./animate-ui/icons/ArrowDown";
 
 import portraitImg from "../assets/bin.jpg";
-import { graduationConfig } from "../config/graduation";
+import { graduationConfig } from "../lib/config";
 import { CornerFrame } from "./decorations/CornerFiligree";
-import { ScallopRing } from "./ScallopRing";
+import { ScallopRing } from "./decorations/ScallopRing";
 
 function reverseWordDelay(text, startMs, stepSec) {
     const words = text.trim().match(/\S+/g)?.length ?? 0;
     return startMs + Math.max(0, words - 1) * Math.abs(stepSec) * 1000;
 }
 
-export function GraduationHero() {
+export function Hero() {
     return (
         <section
             aria-label="Thông báo tốt nghiệp"
@@ -44,7 +44,7 @@ export function GraduationHero() {
                             delay={720}
                         >
                             <p className="font-script m-0 inline-block origin-[left_center] -rotate-11 pt-[0.42em] pr-[0.25em] pb-[0.1em] text-[clamp(2.2rem,1.2rem+2.8vw,4rem)] leading-[1.45] font-normal text-ink">
-                                {graduationConfig.scriptHeading}
+                                Tốt nghiệp
                             </p>
                         </Effect>
                     </header>
@@ -173,7 +173,7 @@ export function GraduationHero() {
                             className="group inline-flex items-center gap-2 text-[0.9rem] tracking-[0.16em] text-ink-muted  transition-colors duration-[180ms] ease-out hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
                         >
                             <ShimmeringText
-                                text={graduationConfig.scrollCueLabel}
+                                text="Thông tin"
                                 color="var(--color-ink-muted)"
                                 shimmeringColor="#B59B72"
                                 duration={2.4}

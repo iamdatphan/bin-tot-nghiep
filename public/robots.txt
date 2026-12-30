@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /a
+Disallow: /dang-nhap
+Disallow: /test
+Disallow: /deco

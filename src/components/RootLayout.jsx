@@ -3,7 +3,7 @@ import { MotionConfig } from "motion/react";
 import { AnimateUIProvider } from "@animate-ui/react/provider";
 import { Outlet, useLocation } from "react-router";
 
-import { PageTransition } from "../components/animate-ui/components/PageTransition";
+import { PageTransition } from "./PageTransition";
 
 export function RootLayout() {
     const { pathname } = useLocation();

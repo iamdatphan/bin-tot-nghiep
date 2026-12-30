@@ -28,14 +28,13 @@ bin-tot-nghiep/
     ├── index.css                     # Tokens, @font-face, hero layout & styles
     ├── assets/
     │   ├── bin.jpg                   # Portrait photo
-    │   └── fonts/
-    │       └── catchy-mager.otf      # DFVN Catchy Mager font file
+    │   └── catchy-mager.otf          # DFVN Catchy Mager font file
     ├── components/
-    │   ├── GraduationHero.jsx        # Hero section
+    │   ├── Hero.jsx                  # Hero section
     │   ├── ScallopRing.jsx           # Rotating scalloped SVG ring
     │   └── CeremonyDetails.jsx       # Invitation, details, calendar & footer
-    ├── config/
-    │   └── graduation.js             # Editable copy, ceremony details & calendar event
+    ├── lib/
+    │   └── config.js                 # Editable copy, ceremony details & calendar event
     └── utils/
         └── calendar.js               # Google Calendar URL & .ics file generator
 ```
@@ -71,7 +70,7 @@ Visiting `/?k=<code>` (for example `/?k=ndhn`) looks up the guest alias in the S
 ### Caching & Preview Fallback
 
 - Guests fetched from Supabase are cached in a single browser `localStorage` key (`bin-tot-nghiep:guest`, 30-day TTL). Once `?k=<code>` resolves, the parameter is stripped from the URL via `history.replace` while continuing to show the guest's name on future visits to `/`.
-- `/test` previews the invitation card using the fallback name `"Anh chị em bạn dì"` when no `?k=<code>` query parameter is supplied (configurable via `fallbackGuestName` in [`src/config/graduation.js`](src/config/graduation.js)).
+- `/test` previews the invitation card using the fallback name `"Anh chị em bạn dì"` when no `?k=<code>` query parameter is supplied (configurable via `fallbackGuestName` in [`src/lib/config.js`](src/lib/config.js)).
 
 ### Admin Page (`/dang-nhap`, `/admin` & `/a`)
 
@@ -82,5 +81,5 @@ Visiting `/?k=<code>` (for example `/?k=ndhn`) looks up the guest alias in the S
 
 ## Customization
 
-- **Text, date, venue, map link & calendar event:** edit [`src/config/graduation.js`](src/config/graduation.js).
+- **Text, date, venue, map link & calendar event:** edit [`src/lib/config.js`](src/lib/config.js).
 - **Social preview image after deployment:** update `content="/og-image.jpg"` in `og:image` and `twitter:image` inside [`index.html`](index.html) to your full `https://...` URL so Facebook, Messenger, and Zalo load the preview image reliably.

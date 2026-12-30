@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useLocation } from "react-router";
 import { AnimateView } from "motion/react-animate-view";
-
 import { blur, ease, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 
 const SLIDE = 60;
