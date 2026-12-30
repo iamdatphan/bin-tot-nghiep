@@ -49,12 +49,22 @@ export function HomePage() {
                 { replace: true },
             );
         }
-    }, [hasGuestParam, hasGuestCode, normalizedCode, status, guest, location.pathname, location.search, location.hash, navigate]);
+    }, [
+        hasGuestParam,
+        hasGuestCode,
+        normalizedCode,
+        status,
+        guest,
+        location.pathname,
+        location.search,
+        location.hash,
+        navigate,
+    ]);
 
     useEffect(() => {
         const previousTitle = document.title;
         if (displayedGuest?.name) {
-            document.title = `Thiệp mời ${displayedGuest.name} · Phạm Trọng Nguyên 2027`;
+            document.title = `Thư mời ${displayedGuest.name} dự lễ tốt nghiệp của Trọng Nguyên`;
         }
         return () => {
             document.title = previousTitle;

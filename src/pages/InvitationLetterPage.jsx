@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Effect } from "@animate-ui/react/primitives/effects/effect";
 import { Link, useSearchParams } from "react-router";
 
+import { Button } from "../components/Button";
 import { graduationConfig } from "../config/graduation";
 import { useGuestByCode } from "../hooks/useGuestByCode";
 import { downloadIcsFile } from "../utils/calendar";
@@ -92,21 +93,20 @@ export function InvitationLetterPage({ guest: guestProp = null, isLoading: isLoa
         <div className="relative flex min-h-[100svh] flex-col overflow-x-clip bg-paper font-sans text-ink">
             <header className="relative z-20 w-full px-4 pt-3.5 pb-1.5 sm:px-9 sm:pt-4">
                 <div className="mx-auto flex max-w-[48rem] items-center justify-start">
-                    <Link
-                        to="/"
-                        className="inline-flex min-h-11 shrink-0 items-center gap-[0.45rem] rounded-full border border-hairline bg-transparent px-4 py-[0.45rem] text-sm font-normal whitespace-nowrap text-ink no-underline transition-[background-color,border-color] duration-[180ms] ease-out hover:border-gold hover:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
-                    >
-                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <path
-                                d="M13 8H3m0 0l4-4M3 8l4 4"
-                                stroke="currentColor"
-                                strokeWidth="1.35"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                        <span>Trang chính</span>
-                    </Link>
+                    <Button asChild variant="ghost" size="sm">
+                        <Link to="/">
+                            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path
+                                    d="M13 8H3m0 0l4-4M3 8l4 4"
+                                    stroke="currentColor"
+                                    strokeWidth="1.35"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            <span>Trang chính</span>
+                        </Link>
+                    </Button>
                 </div>
             </header>
 

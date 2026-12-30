@@ -1,15 +1,27 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { AutoHeight } from "@animate-ui/react/primitives/effects/auto-height";
 import { Effect } from "@animate-ui/react/primitives/effects/effect";
 import { GradientText } from "@animate-ui/react/primitives/texts/gradient";
+import { useNavigate } from "react-router";
 
 import { graduationConfig } from "../config/graduation";
 import { buildGoogleCalendarUrl, downloadIcsFile } from "../utils/calendar";
-import { ScallopRing } from "./ScallopRing";
+import { CalendarDays } from "./animate-ui/icons/CalendarDays";
+import { Download } from "./animate-ui/icons/Download";
+import { ExternalLink } from "./animate-ui/icons/ExternalLink";
+import { MapPin } from "./animate-ui/icons/MapPin";
+import { Button } from "./Button";
+import { BotanicalSprig } from "./decorations/BotanicalSprig";
+import { KeepsakeStamp } from "./decorations/KeepsakeStamp";
+import { LaurelBranch } from "./decorations/LaurelMedallion";
+import { OrnamentalDivider } from "./decorations/OrnamentalDivider";
+import { StarburstConstellation } from "./decorations/StarburstConstellation";
+import { WaxSealEmblem } from "./decorations/WaxSealEmblem";
 
 const LOADING_ANNOUNCEMENT = "Đang tải thiệp mời...";
 
 export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
+    const navigate = useNavigate();
     const displayName = guest?.name || graduationConfig.fallbackGuestName;
     const googleCalendarUrl = buildGoogleCalendarUrl(graduationConfig.calendarEvent);
 
@@ -19,6 +31,8 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
     const icsTimerRef = useRef(null);
     const loadingTimerRef = useRef(null);
     const lastMessageRef = useRef("");
+    const sealClicksRef = useRef(0);
+    const sealResetTimerRef = useRef(null);
 
     useEffect(() => {
         if (loadingTimerRef.current !== null) {
@@ -52,8 +66,28 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
             if (icsTimerRef.current !== null) {
                 window.clearTimeout(icsTimerRef.current);
             }
+            if (sealResetTimerRef.current !== null) {
+                window.clearTimeout(sealResetTimerRef.current);
+            }
         };
     }, []);
+
+    function handleSealClick() {
+        if (sealResetTimerRef.current !== null) {
+            window.clearTimeout(sealResetTimerRef.current);
+        }
+        sealClicksRef.current += 1;
+        if (sealClicksRef.current >= 3) {
+            sealClicksRef.current = 0;
+            sealResetTimerRef.current = null;
+            navigate("/admin");
+            return;
+        }
+        sealResetTimerRef.current = window.setTimeout(() => {
+            sealClicksRef.current = 0;
+            sealResetTimerRef.current = null;
+        }, 1200);
+    }
 
     function handleDownloadIcs() {
         downloadIcsFile(graduationConfig.calendarEvent);
@@ -72,149 +106,195 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
             aria-labelledby="invitation-heading"
             className="relative overflow-x-clip border-t border-hairline bg-paper-soft/45 px-8 py-20 sm:px-12 sm:py-24 lg:px-16"
         >
-            <div className="mx-auto max-w-[68rem]">
+            {/* Outer-edge desktop celestial constellations, well clear of the laurel branches */}
+            <Effect
+                inView
+                inViewOnce
+                fade
+                delay={140}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-36 left-3 z-0 hidden w-36 opacity-50 lg:block xl:top-44 xl:left-10 xl:w-52 2xl:left-16 2xl:w-60"
+            >
+                <StarburstConstellation className="w-full" />
+            </Effect>
+            <Effect
+                inView
+                inViewOnce
+                fade
+                delay={180}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-10 right-3 z-0 hidden w-36 -scale-x-100 opacity-45 lg:block xl:top-12 xl:right-10 xl:w-52 2xl:right-16 2xl:w-60"
+            >
+                <StarburstConstellation className="w-full" />
+            </Effect>
+
+            <div className="relative mx-auto max-w-[68rem]">
                 <p className="sr-only" role="status">
                     {loadingMessage}
                 </p>
 
-                {/* Open-paper invitation centerpiece with subtle scalloped watermark */}
-                <div className="relative mx-auto max-w-[44rem] py-4 text-center sm:py-6">
+                {/* Open-paper invitation centerpiece bracketed by twin laurel branches */}
+                <div className="relative mx-auto max-w-[54rem] py-4 text-center sm:py-6">
                     <div
                         className="pointer-events-none absolute top-1/2 left-1/2 z-0 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                         aria-hidden="true"
                     >
                         <span className="h-[min(92vw,34rem)] w-[min(92vw,34rem)] rounded-full bg-[radial-gradient(circle,rgba(255,253,249,0.92)_0%,rgba(250,247,242,0.42)_46%,transparent_72%)]" />
-                        <ScallopRing className="absolute h-[min(76vw,23.5rem)] w-[min(76vw,23.5rem)] opacity-[0.26]" />
                     </div>
 
-                    <Effect
-                        inView
-                        inViewOnce
-                        fade
-                        slide={{ direction: "up", offset: 18 }}
-                        className="relative z-10"
-                    >
-                        <h2 id="invitation-heading" className="m-0 flex flex-col items-center">
-                            <span className="font-display block text-[clamp(1.25rem,1.05rem+0.8vw,1.7rem)] leading-[1.3] font-normal tracking-[0.06em] text-gold-ink">
-                                {graduationConfig.invitationTitle}
-                            </span>
-                            <span
-                                aria-busy={isLoading ? "true" : undefined}
-                                inert={isLoading || undefined}
-                                aria-hidden={isLoading || undefined}
-                                className="guest-name-skeleton mt-2.5 block w-full sm:mt-3"
-                            >
-                                <span className="guest-name-text font-display block text-[clamp(2.65rem,1.7rem+3.8vw,4.35rem)] leading-[1.16] tracking-[0.015em] text-ink [text-wrap:balance]">
-                                    {isLoading ? (
-                                        "\u00A0"
-                                    ) : (
-                                        <GradientText
-                                            text={displayName}
-                                            gradient="linear-gradient(90deg, #2E2B27 0%, #2E2B27 32%, #A88B5D 48%, #C4A97A 52%, #2E2B27 68%, #2E2B27 100%)"
-                                            transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-                                            style={{ paddingBlock: "0.08em" }}
-                                        />
-                                    )}
+                    <Effect inView inViewOnce fade slide={{ direction: "up", offset: 18 }} className="relative z-10">
+                        <div className="inline-flex max-w-full items-center justify-center gap-1.5 sm:gap-4 md:gap-6">
+                            <LaurelBranch
+                                side="left"
+                                className="h-20 w-10 shrink-0 opacity-75 sm:h-32 sm:w-16 md:h-36 md:w-[4.5rem]"
+                            />
+                            <h2 id="invitation-heading" className="m-0 flex min-w-0 flex-col items-center">
+                                <span className="font-display block text-[clamp(1.15rem,0.98rem+0.8vw,1.7rem)] leading-[1.3] font-normal tracking-[0.06em] text-gold-ink">
+                                    {graduationConfig.invitationTitle}
                                 </span>
-                            </span>
-                        </h2>
-
-                        <div
-                            className="mx-auto mt-5 mb-4 flex w-36 items-center justify-center gap-3"
-                            aria-hidden="true"
-                        >
-                            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/80" />
-                            <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
-                            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/80" />
+                                <span
+                                    aria-busy={isLoading ? "true" : undefined}
+                                    inert={isLoading || undefined}
+                                    aria-hidden={isLoading || undefined}
+                                    className="guest-name-skeleton mt-2 block w-full sm:mt-3"
+                                >
+                                    <span className="guest-name-text font-display block text-[clamp(2.15rem,1.4rem+3.6vw,4.25rem)] leading-[1.16] tracking-[0.015em] text-ink [text-wrap:balance]">
+                                        {isLoading ? (
+                                            "\u00A0"
+                                        ) : (
+                                            <GradientText
+                                                text={displayName}
+                                                gradient="linear-gradient(90deg, #2E2B27 0%, #2E2B27 32%, #A88B5D 48%, #C4A97A 52%, #2E2B27 68%, #2E2B27 100%)"
+                                                transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+                                                style={{ paddingBlock: "0.08em" }}
+                                            />
+                                        )}
+                                    </span>
+                                </span>
+                            </h2>
+                            <LaurelBranch
+                                side="right"
+                                className="h-20 w-10 shrink-0 opacity-75 sm:h-32 sm:w-16 md:h-36 md:w-[4.5rem]"
+                            />
                         </div>
 
-                        <p className="m-0 text-[0.95rem] leading-[1.7] text-ink-muted">
+                        <p className="mt-4 mb-0 text-[0.95rem] leading-[1.7] text-ink-muted">
                             {graduationConfig.invitationConnector}{" "}
                             <span className="font-medium whitespace-nowrap text-ink">
                                 {graduationConfig.graduateFullName}
                             </span>
                         </p>
+
+                        <div
+                            className="mx-auto mt-7 mb-0 w-full max-w-[22rem] opacity-85 sm:mt-8 sm:max-w-[28rem]"
+                            aria-hidden="true"
+                        >
+                            <OrnamentalDivider variant="laurel" />
+                        </div>
                     </Effect>
                 </div>
 
-                {/* 3-column ceremony details grid with vertical dividers and gold diamond labels */}
-                <div className="relative z-10 mt-16 grid grid-cols-1 divide-y divide-hairline sm:mt-20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {/* 3-column ceremony details grid with BotanicalSprig separators and gold diamond labels */}
+                <div className="relative z-10 mt-10 grid grid-cols-1 sm:mt-12 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch sm:gap-x-4 lg:gap-x-6">
                     {graduationConfig.ceremonyDetails.map((item, index) => (
-                        <Effect
-                            key={item.id}
-                            inView
-                            inViewOnce
-                            fade
-                            slide={{ direction: "up", offset: 16 }}
-                            delay={index * 80}
-                            className="py-6 first:pt-0 last:pb-0 sm:px-8 sm:py-1 first:sm:pl-0 last:sm:pr-0"
-                        >
-                            <p className="mb-2.5 flex items-center gap-2 text-[0.72rem] font-medium tracking-[0.2em] text-gold-ink uppercase">
-                                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
-                                <span>{item.label}</span>
-                            </p>
-                            <p className="m-0 text-[clamp(1.08rem,1.02rem+0.3vw,1.18rem)] leading-[1.45] font-medium tracking-[-0.01em] text-ink tabular-nums [text-wrap:balance]">
-                                {item.value}
-                            </p>
-                            <p className="mt-2 mb-0 text-[0.9rem] leading-[1.6] text-ink-muted/90 tabular-nums [text-wrap:pretty]">
-                                {item.note}
-                            </p>
-                            {item.link && (
-                                <a
-                                    href={item.link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="mt-3 inline-flex items-center gap-1.5 text-[0.82rem] tracking-[0.04em] text-ink underline decoration-gold underline-offset-4 transition-colors duration-[180ms] ease-out hover:text-ink-muted hover:decoration-ink focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
-                                >
-                                    <svg
-                                        className="h-3.5 w-3.5 shrink-0"
-                                        viewBox="0 0 16 16"
-                                        fill="none"
+                        <Fragment key={item.id}>
+                            <Effect
+                                inView
+                                inViewOnce
+                                fade
+                                slide={{ direction: "up", offset: 16 }}
+                                delay={index * 80}
+                                className="relative py-2 sm:py-1"
+                            >
+                                {item.id === "address" && (
+                                    <Effect
+                                        inView
+                                        inViewOnce
+                                        fade
+                                        zoom={{ initialScale: 0.94, scale: 1 }}
+                                        delay={240}
                                         aria-hidden="true"
+                                        className="pointer-events-none absolute -top-14 right-0 z-0 hidden w-24 rotate-[7deg] opacity-85 lg:block xl:-top-16 xl:-right-2 xl:w-32"
                                     >
-                                        <path
-                                            d="M8 14s4.5-4.1 4.5-7.5a4.5 4.5 0 10-9 0C3.5 9.9 8 14 8 14z"
-                                            stroke="currentColor"
-                                            strokeWidth="1.25"
-                                            strokeLinejoin="round"
+                                        <KeepsakeStamp className="w-full" />
+                                    </Effect>
+                                )}
+                                <p className="relative z-10 mb-2.5 flex items-center gap-2 text-[0.72rem] font-medium tracking-[0.2em] text-gold-ink uppercase">
+                                    <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true" />
+                                    <span>{item.label}</span>
+                                </p>
+                                <p className="relative z-10 m-0 text-[clamp(1.08rem,1.02rem+0.3vw,1.18rem)] leading-[1.45] font-medium tracking-[-0.01em] text-ink tabular-nums [text-wrap:balance]">
+                                    {item.value}
+                                </p>
+                                <p className="relative z-10 mt-2 mb-0 text-[0.9rem] leading-[1.6] text-ink-muted/90 tabular-nums [text-wrap:pretty]">
+                                    {item.note}
+                                </p>
+                                {item.link && (
+                                    <a
+                                        href={item.link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="relative z-10 mt-3 inline-flex items-center gap-1.5 text-[0.82rem] tracking-[0.04em] text-ink underline decoration-gold underline-offset-4 transition-colors duration-[180ms] ease-out hover:text-ink-muted hover:decoration-ink focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
+                                    >
+                                        <MapPin
+                                            size={15}
+                                            strokeWidth={1.75}
+                                            animate
+                                            loop
+                                            loopDelay={0}
+                                            delay={0}
+                                            aria-hidden="true"
+                                            className="shrink-0 overflow-visible"
                                         />
-                                        <circle cx="8" cy="6.5" r="1.5" stroke="currentColor" strokeWidth="1.25" />
-                                    </svg>
-                                    <span>{item.link.label}</span>
-                                </a>
+                                        <span>{item.link.label}</span>
+                                    </a>
+                                )}
+                            </Effect>
+
+                            {index < graduationConfig.ceremonyDetails.length - 1 && (
+                                <Effect
+                                    inView
+                                    inViewOnce
+                                    fade
+                                    delay={index * 80 + 40}
+                                    aria-hidden="true"
+                                    className="my-3 flex h-14 items-center justify-center sm:my-0 sm:h-auto"
+                                >
+                                    <div
+                                        className={`shrink-0 ${index === 0 ? "rotate-90 sm:rotate-0" : "-rotate-90 sm:rotate-180"}`}
+                                    >
+                                        <BotanicalSprig
+                                            side={index === 0 ? "left" : "right"}
+                                            className="h-32 w-14 opacity-80 sm:h-36 sm:w-16"
+                                        />
+                                    </div>
+                                </Effect>
                             )}
-                        </Effect>
+                        </Fragment>
                     ))}
                 </div>
 
                 {/* Deep-ink add to calendar focal anchor */}
                 <Effect inView inViewOnce fade delay={220} className="relative z-10 mt-12 flex flex-col items-center">
-                    <button
-                        type="button"
+                    <Button
+                        variant="primary"
+                        size="md"
                         onClick={() => setCalendarOpen((open) => !open)}
                         aria-expanded={calendarOpen}
                         aria-controls="calendar-options"
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink bg-ink px-5 py-2.5 text-[0.84rem] tracking-[0.05em] text-paper shadow-[0_12px_28px_-16px_rgba(46,43,39,0.55)] transition-[background-color,border-color,transform,box-shadow] duration-[180ms] ease-out hover:border-[#3d3933] hover:bg-[#3d3933] hover:shadow-[0_14px_30px_-16px_rgba(46,43,39,0.65)] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink motion-safe:hover:-translate-y-[1px] aria-expanded:border-[#3d3933] aria-expanded:bg-[#3d3933]"
                     >
-                        <svg className="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                            <rect
-                                x="2"
-                                y="3"
-                                width="12"
-                                height="11"
-                                rx="1.5"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                            />
-                            <path
-                                d="M5 1.5v3M11 1.5v3M2 6.5h12"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                strokeLinecap="round"
-                            />
-                        </svg>
+                        <CalendarDays
+                            size={15}
+                            strokeWidth={1.75}
+                            animate
+                            loop
+                            loopDelay={0}
+                            delay={0}
+                            aria-hidden="true"
+                            className="shrink-0 overflow-visible"
+                        />
                         <span>{graduationConfig.calendarEvent.buttonLabel}</span>
-                    </button>
+                    </Button>
 
                     <AutoHeight id="calendar-options" deps={[calendarOpen, icsStatus]} className="w-full">
                         {calendarOpen && (
@@ -223,28 +303,22 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                                 slide={{ direction: "up", offset: 8 }}
                                 className="flex flex-wrap items-center justify-center gap-2.5 px-2 pt-3 pb-2"
                             >
-                                <a
-                                    href={googleCalendarUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-[#fffdf9]/85 px-4 py-1.5 text-[0.82rem] tracking-[0.04em] text-ink no-underline transition-[background-color,border-color,color] duration-[180ms] ease-out hover:border-gold hover:bg-paper-soft focus-visible:border-gold focus-visible:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
-                                >
-                                    <span>{graduationConfig.calendarEvent.googleLabel}</span>
-                                    <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                        <path
-                                            d="M6 3.5h6.5V10M12.5 3.5l-8 8"
-                                            stroke="currentColor"
-                                            strokeWidth="1.25"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
+                                <Button asChild variant="secondary" size="sm">
+                                    <a href={googleCalendarUrl} target="_blank" rel="noopener noreferrer">
+                                        <span>{graduationConfig.calendarEvent.googleLabel}</span>
+                                        <ExternalLink
+                                            size={14}
+                                            strokeWidth={1.75}
+                                            animate="default-loop"
+                                            loop
+                                            loopDelay={0}
+                                            delay={0}
+                                            aria-hidden="true"
+                                            className="shrink-0 overflow-visible"
                                         />
-                                    </svg>
-                                </a>
-                                <button
-                                    type="button"
-                                    onClick={handleDownloadIcs}
-                                    className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-[#fffdf9]/85 px-4 py-1.5 text-[0.82rem] tracking-[0.04em] text-ink no-underline transition-[background-color,border-color,color] duration-[180ms] ease-out hover:border-gold hover:bg-paper-soft focus-visible:border-gold focus-visible:bg-paper-soft focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink"
-                                >
+                                    </a>
+                                </Button>
+                                <Button variant="secondary" size="sm" onClick={handleDownloadIcs}>
                                     <span>
                                         {icsStatus === "downloaded"
                                             ? graduationConfig.calendarEvent.downloadedLabel
@@ -261,17 +335,18 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                                             />
                                         </svg>
                                     ) : (
-                                        <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                            <path
-                                                d="M8 2.5v8m0 0l-3-3m3 3l3-3M3 13h10"
-                                                stroke="currentColor"
-                                                strokeWidth="1.25"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                        <Download
+                                            size={14}
+                                            strokeWidth={1.75}
+                                            animate="default-loop"
+                                            loop
+                                            loopDelay={0}
+                                            delay={0}
+                                            aria-hidden="true"
+                                            className="shrink-0 overflow-visible"
+                                        />
                                     )}
-                                </button>
+                                </Button>
                             </Effect>
                         )}
                     </AutoHeight>
@@ -281,7 +356,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                     </span>
                 </Effect>
 
-                {/* Quiet calligraphic footer */}
+                {/* Quiet calligraphic footer with diagonal wax seal anchor */}
                 <footer className="relative z-10 mt-20 border-t border-hairline pt-12 text-center">
                     <Effect inView inViewOnce fade blur={{ initialBlur: 4, blur: 0 }}>
                         <p className="font-script m-0 text-[clamp(2.5rem,1.8rem+2.4vw,3.8rem)] leading-[1.45] font-normal text-ink">
@@ -293,6 +368,24 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                         <p className="mt-4 mb-0 text-[0.82rem] tracking-[0.14em] text-ink-muted uppercase">
                             {graduationConfig.footerNote}
                         </p>
+                    </Effect>
+                    <Effect
+                        inView
+                        inViewOnce
+                        fade
+                        zoom={{ initialScale: 0.9, scale: 1 }}
+                        delay={160}
+                        aria-hidden="true"
+                        className="mx-auto mt-6 w-16 -rotate-6 opacity-90 sm:w-[4.5rem] md:absolute md:top-[56%] md:left-4 md:mx-0 md:mt-0 md:w-24 md:-translate-y-1/2 lg:left-14 lg:w-28"
+                    >
+                        <button
+                            type="button"
+                            tabIndex={-1}
+                            onClick={handleSealClick}
+                            className="block w-full cursor-crosshair default border-0 bg-transparent p-0 select-none focus:outline-none"
+                        >
+                            <WaxSealEmblem finish="gold" className="w-full" />
+                        </button>
                     </Effect>
                 </footer>
             </div>

@@ -5,7 +5,7 @@ export const graduationConfig = {
     university: "Trường Đại học Công nghệ Kỹ thuật TPHCM",
     universityLine1: "Trường Đại học",
     universityLine2: "Công nghệ Kỹ thuật TPHCM",
-    scrollCueLabel: "Thông tin buổi lễ",
+    scrollCueLabel: "Thông tin",
     invitationTitle: "Trân trọng kính mời",
     invitationConnector: "đến dự lễ tốt nghiệp của",
     fallbackGuestName: "Anh chị em bạn dì",
