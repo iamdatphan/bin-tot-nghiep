@@ -106,14 +106,14 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
             aria-labelledby="invitation-heading"
             className="relative overflow-x-clip border-t border-hairline bg-paper-soft/45 px-8 py-20 sm:px-12 sm:py-24 lg:px-16"
         >
-            {/* Outer-edge desktop celestial constellations, well clear of the laurel branches */}
+            {/* Outer-edge celestial constellations scaling cleanly across viewports */}
             <Effect
                 inView
                 inViewOnce
                 fade
                 delay={140}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-36 left-3 z-0 hidden w-36 opacity-50 lg:block xl:top-44 xl:left-10 xl:w-52 2xl:left-16 2xl:w-60"
+                className="pointer-events-none absolute top-[13.5rem] left-2 z-0 w-24 opacity-40 sm:top-44 sm:left-3 sm:w-28 md:top-40 md:left-4 md:w-32 lg:top-36 lg:left-3 lg:w-36 lg:opacity-50 xl:top-44 xl:left-10 xl:w-52 2xl:left-16 2xl:w-60"
             >
                 <StarburstConstellation className="w-full" />
             </Effect>
@@ -123,7 +123,7 @@ export function CeremonyDetails({ guest = null, isLoading = false } = {}) {
                 fade
                 delay={180}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-10 right-3 z-0 hidden w-36 -scale-x-100 opacity-45 lg:block xl:top-12 xl:right-10 xl:w-52 2xl:right-16 2xl:w-60"
+                className="pointer-events-none absolute top-4 right-2 z-0 w-24 -scale-x-100 opacity-40 sm:top-6 sm:right-3 sm:w-28 md:top-8 md:right-4 md:w-32 lg:top-10 lg:right-3 lg:w-36 lg:opacity-45 xl:top-12 xl:right-10 xl:w-52 2xl:right-16 2xl:w-60"
             >
                 <StarburstConstellation className="w-full" />
             </Effect>
